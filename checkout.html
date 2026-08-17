@@ -352,7 +352,108 @@ body {
   font-size: 15px;
 }
 
+/* ========================================
+   ADDRESS FORM
+======================================== */
 
+.address-form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.address-form input {
+  width: 100%;
+  padding: 11px 12px;
+
+  border: 1px solid #aaa;
+  border-radius: 4px;
+
+  background-color: white;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.address-form input:focus {
+  border-color: #007185;
+  box-shadow: 0 0 0 2px rgba(0, 113, 133, 0.12);
+}
+
+.address-form input::placeholder {
+  color: #777;
+}
+
+
+/* Address should take the full width */
+
+.address-form input[name="address"] {
+  grid-column: 1 / -1;
+}
+
+
+/* Save button */
+
+.address-form button[type="submit"] {
+  grid-column: 1 / -1;
+
+  justify-self: start;
+
+  padding: 10px 22px;
+
+  border: 1px solid #a88734;
+  border-radius: 20px;
+
+  background-color: #ffd814;
+
+  color: #111;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: background-color 0.15s;
+}
+
+.address-form button[type="submit"]:hover {
+  background-color: #f7ca00;
+}
+
+.address-form button[type="submit"]:active {
+  background-color: #f0c000;
+}
+
+
+/* ========================================
+   MOBILE ADDRESS FORM
+======================================== */
+
+@media (max-width: 600px) {
+
+  .address-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .address-form input[name="address"] {
+    grid-column: auto;
+  }
+
+  .address-form button[type="submit"] {
+    grid-column: auto;
+    width: 100%;
+  }
+
+}
 /* ========================================
    PAYMENT
 ======================================== */
@@ -672,36 +773,80 @@ body {
 
         <!-- Delivery section -->
         
-        <div class="delivery-section">
+       <div class="delivery-section js-delivery-section">
 
-          <div class="section-title">
-            Delivery Information
-          </div>
+  <div class="section-title">
+    Delivery Information
+  </div>
 
-          <div class="delivery-box">
+  <div class="delivery-box">
 
-            <div class="delivery-row">
+    <div class="delivery-row">
+      <div>
+        <strong>Deliver to:</strong>
+      </div>
 
-              <div>
-                <strong>Deliver to:</strong>
-              </div>
+    <button class="change-button js-change-btn">
+      Change
+    </button>
+    </div>
 
-              <button class="change-button">
-                Change
-              </button>
+    <!-- Current/displayed address -->
+    <div class="address js-address">
+      John Doe<br>
+      123 Main Street<br>
+      Mumbai, Maharashtra 400001<br>
+      India
+    </div>
 
-            </div>
+    <!-- Change address form -->
+    <form class="address-form js-address-form" style="display: none;">
 
-            <div class="address">
-              John Doe<br>
-              123 Main Street<br>
-              Mumbai, Maharashtra 400001<br>
-              India
-            </div>
+      <input
+        type="text"
+        name="name"
+        placeholder="Name"
+        required
+      >
 
-          </div>
+      <input
+        type="tel"
+        name="mobileNo"
+        placeholder="Phone number"
+        maxlength="10"
+        required
+      >
 
-        </div>
+      <input
+        type="text"
+        name="address"
+        placeholder="Address"
+        required
+      >
+
+      <input
+        type="text"
+        name="city"
+        placeholder="City"
+        required
+      >
+
+      <input
+        type="text"
+        name="pincode"
+        placeholder="Pincode"
+        maxlength="6"
+        required
+      >
+
+      <button type="submit">
+        Save Address
+      </button>
+
+    </form>
+
+  </div>
+</div>
 
 
         <!-- Payment section -->
@@ -776,7 +921,8 @@ body {
   </main>
 
 
-  <script type="module" src="scripts.js/checkout.js"></script>
+  
+  <script src="scripts.js/orderSummary/delivery-info.js"></script>
 
 </body>
 </html>
