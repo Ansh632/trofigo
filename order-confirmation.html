@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Order Confirmed | FoodMart</title>
+
+  <link rel="stylesheet" href="styles/order-confirmation.css">
+</head>
+
+<body>
+
+  <header class="header">
+
+    <div class="header-left">
+      <a href="index.html" class="logo">
+        FoodMart
+      </a>
+    </div>
+
+    <div class="header-right">
+      <a href="index.html" class="home-link">
+        Back to Home
+      </a>
+    </div>
+
+  </header>
+
+
+  <main class="order-page">
+
+    <section class="order-success">
+
+      <div class="success-icon">
+        ✓
+      </div>
+
+      <h1>Order Confirmed!</h1>
+
+      <p class="success-message">
+        Your food is being prepared and will be on its way soon.
+      </p>
+
+      <div class="order-number">
+        Order #FM1024
+      </div>
+
+    </section>
+
+
+    <section class="delivery-status">
+
+      <h2>Your order journey</h2>
+
+      <div class="status-container">
+
+        <div class="status-step active">
+
+          <div class="status-circle">
+            ✓
+          </div>
+
+          <div class="status-info">
+            <div class="status-title">
+              Order Confirmed
+            </div>
+
+            <div class="status-description">
+              We received your order
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="status-line"></div>
+
+
+        <div class="status-step">
+
+          <div class="status-circle">
+            2
+          </div>
+
+          <div class="status-info">
+            <div class="status-title">
+              Preparing Food
+            </div>
+
+            <div class="status-description">
+              The restaurant is preparing your meal
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="status-line"></div>
+
+
+        <div class="status-step">
+
+          <div class="status-circle">
+            3
+          </div>
+
+          <div class="status-info">
+            <div class="status-title">
+              Out for Delivery
+            </div>
+
+            <div class="status-description">
+              Your order is heading your way
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="status-line"></div>
+
+
+        <div class="status-step">
+
+          <div class="status-circle">
+            4
+          </div>
+
+          <div class="status-info">
+            <div class="status-title">
+              Delivered
+            </div>
+
+            <div class="status-description">
+              Enjoy your meal!
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <div class="order-layout">
+
+      <section class="order-card order-items-card">
+
+        <div class="card-header">
+          <h2>Your Order</h2>
+
+          <span class="item-count">
+            3 items
+          </span>
+        </div>
+
+
+        <div class="order-item">
+
+          <div class="item-image-container">
+
+            <img
+              src="images/burger.jpg"
+              alt="Burger"
+              class="item-image"
+            >
+
+          </div>
+
+
+          <div class="item-details">
+
+            <div class="item-name">
+              Classic Chicken Burger
+            </div>
+
+            <div class="item-description">
+              Grilled chicken, lettuce, cheese and special sauce
+            </div>
+
+            <div class="item-bottom">
+
+              <span class="item-quantity">
+                Qty: 2
+              </span>
+
+              <span class="item-price">
+                ₹398
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="order-item">
+
+          <div class="item-image-container">
+
+            <img
+              src="images/pizza.jpg"
+              alt="Pizza"
+              class="item-image"
+            >
+
+          </div>
+
+
+          <div class="item-details">
+
+            <div class="item-name">
+              Farmhouse Pizza
+            </div>
+
+            <div class="item-description">
+              Loaded with fresh vegetables and mozzarella
+            </div>
+
+            <div class="item-bottom">
+
+              <span class="item-quantity">
+                Qty: 1
+              </span>
+
+              <span class="item-price">
+                ₹349
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <aside class="order-sidebar">
+
+        <section class="order-card delivery-card">
+
+          <h2>Delivery Details</h2>
+
+          <div class="delivery-time">
+
+            <div class="delivery-label">
+              Estimated delivery
+            </div>
+
+            <div class="delivery-time-value">
+              30 - 40 min
+            </div>
+
+          </div>
+
+
+          <div class="address-section">
+
+            <h3>Delivering to</h3>
+
+            <div class="customer-name">
+              Ansh
+            </div>
+
+            <div class="customer-address">
+              21 Food Street,<br>
+              Mumbai, Maharashtra<br>
+              400001
+            </div>
+
+            <div class="customer-phone">
+              +91 98765 43210
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <section class="order-card payment-card">
+
+          <h2>Payment</h2>
+
+          <div class="payment-method">
+
+            <div class="payment-icon">
+              ₹
+            </div>
+
+            <div>
+
+              <div class="payment-name">
+                Cash on Delivery
+              </div>
+
+              <div class="payment-status">
+                Pay when your order arrives
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <section class="order-card bill-card">
+
+          <h2>Bill Details</h2>
+
+          <div class="bill-row">
+            <span>Item Total</span>
+            <span>₹747</span>
+          </div>
+
+          <div class="bill-row">
+            <span>Delivery Fee</span>
+            <span>₹40</span>
+          </div>
+
+          <div class="bill-row">
+            <span>Platform Fee</span>
+            <span>₹5</span>
+          </div>
+
+          <div class="bill-row">
+            <span>Taxes</span>
+            <span>₹38</span>
+          </div>
+
+          <div class="bill-divider"></div>
+
+          <div class="bill-row bill-total">
+            <span>Total Paid</span>
+            <span>₹830</span>
+          </div>
+
+        </section>
+
+
+        <a href="index.html" class="order-again-button">
+          Order More Food
+        </a>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

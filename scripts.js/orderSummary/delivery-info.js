@@ -1,4 +1,6 @@
+ export let userDetails;
 export function displayDeliveryInfo() {
+  
 const changeButton = document.querySelector('.js-change-btn');
 const addressForm = document.querySelector('.js-address-form');
 const addressElem = document.querySelector('.js-address');
@@ -12,13 +14,14 @@ addressForm.addEventListener('submit', (event) => {
 
   const formData = new FormData(addressForm);
 
-  const userDetails = {
+   userDetails = {
     name: formData.get('name'),
     mobileNo: formData.get('mobileNo'),
     address: formData.get('address'),
     city: formData.get('city'),
     pincode: formData.get('pincode')
   };
+
 
   let addressHtml = `
   <div class="address-name">
@@ -41,19 +44,67 @@ addressForm.addEventListener('submit', (event) => {
 addressElem.innerHTML = addressHtml;
 
   addressForm.reset();
-  displayRadioChoice()
 });
 
 }
 
 
-function displayRadioChoice(){
-  const paymentInputs = document.querySelectorAll('input[name="payment"]');
-  let paymentMethod = "";
-paymentInputs.forEach((input) => {
-  if (input.checked) {
-    paymentMethod = input.value;
-    console.log(paymentMethod)
+const paymentInputs =
+  document.querySelectorAll('input[name="payment"]');
+
+  const paymentDetails =
+  document.querySelectorAll('.payment-details');
+
+const upiPayment = document.querySelector('.js-upi-payment');
+const cardPayment = document.querySelector('.js-card-payment');
+const cashPayment = document.querySelector('.js-cash-payment');
+
+
+function displayRadioChoice() {
+
+  // Hide all three first
+    // Hide all 3 UI elements at once
+  paymentDetails.forEach((payment) => {
+    payment.classList.add('hidden');
+  });
+
+
+
+  let paymentMethod = '';
+
+  // Find the newly selected radio
+  paymentInputs.forEach((input) => {
+
+    if (input.checked) {
+      paymentMethod = input.value;
+    }
+
+  });
+
+
+  // Show only the selected payment UI
+  if (paymentMethod === 'upi') {
+    upiPayment.classList.remove('hidden');
+
+  } else if (paymentMethod === 'card') {
+    cardPayment.classList.remove('hidden');
+
+  } else if (paymentMethod === 'cash') {
+    cashPayment.classList.remove('hidden');
   }
-});
 }
+
+
+// If the user changes the radio selection
+paymentInputs.forEach((input) => {
+
+  input.addEventListener('change', () => {
+    displayRadioChoice();
+  });
+
+});
+
+
+// Run once when page first loads
+// because Card is already checked in your HTML
+displayRadioChoice();

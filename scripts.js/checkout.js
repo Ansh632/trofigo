@@ -1,6 +1,7 @@
 import { foodItems } from "./food-data-order/food-data.js";
 import { cart } from "./cart.js";
 import { renderOrderSummary } from "./orderSummary/orderSummary.js";
+import { displayDeliveryInfo } from "./orderSummary/delivery-info.js";
 
 function renderedCart() {
   let foodItemCartHtml = '';
@@ -59,16 +60,13 @@ function removeCartItems(){
    })
 }
 
-// Initial render when the module loads
-console.log("main script started");
+
 
 renderedCart();
-console.log("cart rendered");
-
 removeCartItems();
-console.log("remove listeners added");
-
 renderOrderSummary();
-console.log("order summary rendered");
+displayDeliveryInfo();
+
+
 
  

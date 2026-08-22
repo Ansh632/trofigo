@@ -490,7 +490,142 @@ body {
 
   height: 17px;
 }
+/* ========================================
+   CARD PAYMENT UI
+======================================== */
 
+.js-card-payment {
+  width: 100%;
+  max-width: 520px;
+
+  margin-top: 15px;
+  padding: 22px;
+
+  background-color: #f7fafa;
+
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+}
+
+
+/* Card Details heading */
+
+.js-card-payment .payment-details-title {
+  font-size: 18px;
+  font-weight: 600;
+
+  margin-bottom: 20px;
+
+  color: #111;
+}
+
+
+/* Each input section */
+
+.js-card-payment .card-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  margin-bottom: 16px;
+}
+
+
+/* Labels */
+
+.js-card-payment .card-field label {
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #333;
+}
+
+
+/* Inputs */
+
+.js-card-payment .card-field input {
+  width: 100%;
+
+  padding: 11px 12px;
+
+  border: 1px solid #888c8c;
+  border-radius: 5px;
+
+  background-color: white;
+
+  font-family: inherit;
+  font-size: 15px;
+
+  outline: none;
+
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+
+/* Placeholder */
+
+.js-card-payment .card-field input::placeholder {
+  color: #777;
+}
+
+
+/* Input focus */
+
+.js-card-payment .card-field input:focus {
+  border-color: #007185;
+
+  box-shadow:
+    0 0 0 2px rgba(0, 113, 133, 0.18);
+}
+
+
+/* Expiry and CVV */
+
+.js-card-payment .card-row {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 15px;
+}
+
+
+/* Remove unnecessary bottom margin
+   from the last two fields */
+
+.js-card-payment .card-row .card-field {
+  margin-bottom: 0;
+}
+
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+  .js-card-payment {
+    padding: 16px;
+  }
+
+  .js-card-payment .card-row {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+.upi-img {
+  width: 220px;
+  height: 300px;
+  object-fit: contain;
+  display: block;
+  margin: 20px auto;
+}
+
+.hidden {
+    display: none;
+}
 
 /* ========================================
    ORDER SUMMARY
@@ -865,7 +1000,6 @@ body {
                 type="radio"
                 name="payment"
                 value="card"
-                checked
               >
 
               <span>
@@ -896,6 +1030,7 @@ body {
                 type="radio"
                 name="payment"
                 value="cash"
+                checked
               >
 
               <span>
@@ -903,6 +1038,89 @@ body {
               </span>
 
             </label>
+            <!-- UPI Payment -->
+<div class="payment-details js-upi-payment hidden">
+
+  <div class="payment-details-title">
+    Pay with UPI
+  </div>
+
+  <div class="upi-qr">
+    <img class="upi-img" src="assets/GooglePay_QR.png" alt="UPI QR Code">
+  </div>
+
+  <div class="payment-instruction">
+    Scan the QR code using your UPI app
+  </div>
+
+</div>
+
+
+<!-- Card Payment -->
+<div class="payment-details js-card-payment hidden">
+
+  <div class="payment-details-title">
+    Card Details
+  </div>
+
+  <div class="card-field">
+    <label for="card-number">Card Number</label>
+    <input
+      type="text"
+      id="card-number"
+      placeholder="1234 5678 9012 3456"
+      maxlength="19"
+    >
+  </div>
+
+  <div class="card-field">
+    <label for="card-name">Name on Card</label>
+    <input
+      type="text"
+      id="card-name"
+      placeholder="Enter name on card"
+    >
+  </div>
+
+  <div class="card-row">
+
+    <div class="card-field">
+      <label for="card-expiry">Expiry</label>
+      <input
+        type="text"
+        id="card-expiry"
+        placeholder="MM/YY"
+        maxlength="5"
+      >
+    </div>
+
+    <div class="card-field">
+      <label for="card-cvv">CVV</label>
+      <input
+        type="password"
+        id="card-cvv"
+        placeholder="CVV"
+        maxlength="3"
+      >
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Cash Payment -->
+<div class="payment-details js-cash-payment hidden">
+
+  <div class="payment-details-title">
+    Cash on Delivery
+  </div>
+
+  <p>
+    You will pay when your order is delivered.
+  </p>
+
+</div>
 
           </div>
 
@@ -922,7 +1140,7 @@ body {
 
 
   
-  <script src="scripts.js/orderSummary/delivery-info.js"></script>
+  <script type="module" src="scripts.js/checkout.js"></script>
 
 </body>
 </html>

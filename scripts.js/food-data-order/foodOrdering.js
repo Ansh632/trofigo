@@ -1,5 +1,5 @@
 import { foodItems } from "./food-data.js";
-import { cart , addToCart} from "../cart.js";
+import { handleAddTocart, updateCartCount} from "../cart.js";
 
 
 let foodItemHtml = '';
@@ -57,20 +57,11 @@ foodItems.forEach((item) => {
 document.querySelector('.food-container-grid').innerHTML = foodItemHtml;
 updateCartCount();
 
-
-
-document.querySelector('.js-food-list-container').addEventListener('click', (event) => { 
-  const button = event.target.closest('.js-add-to-cart'); 
-  if (button) { 
-    const foodContainer = button.closest(".food-container");
-     const quantitySelectoryElem = foodContainer.querySelector(".js-quantity-selector"); 
-     const quantity = Number(quantitySelectoryElem.value);
-     const foodId = button.dataset.foodId;
-        addToCart(foodId, quantity);
-        updateCartCount();
-    } });
+document.querySelector('.js-food-list-container')
+  .addEventListener('click', (event) => { 
+    handleAddTocart(event);
+ 
+});
 
   
-  export function updateCartCount() {
-  document.querySelector('.js-cart-count').innerHTML = cart.length;
-}
+  

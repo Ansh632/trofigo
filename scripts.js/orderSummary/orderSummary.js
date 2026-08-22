@@ -1,11 +1,11 @@
 import { cart } from "../cart.js";
 import { formatCurrency } from "../utils/money.js";
-
 import {
   getTotalCartQuantity,
   getOrderTotal
 } from "./order-calculations.js";
 
+import { placeOrder } from "../placeOrder.js";
 export function renderOrderSummary() {
   const totalCartQuantity = getTotalCartQuantity(cart);
 
@@ -85,9 +85,11 @@ export function renderOrderSummary() {
         </span>
       </div>
 
-      <button class="place-order-button">
+      <button 
+        class="place-order-button js-place-order-btn">
         Place your order
-      </button>
+    </button>
+
 
       <div class="secure-message">
         🔒 Your payment information is secure.
@@ -98,4 +100,6 @@ export function renderOrderSummary() {
 
   document.querySelector(".js-order-summary").innerHTML =
     orderSummaryHtml;
+    placeOrder();
+  
 }
