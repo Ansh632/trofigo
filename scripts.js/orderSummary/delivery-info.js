@@ -59,6 +59,8 @@ const upiPayment = document.querySelector('.js-upi-payment');
 const cardPayment = document.querySelector('.js-card-payment');
 const cashPayment = document.querySelector('.js-cash-payment');
 
+export let paymentMethod = '';
+
 
 function displayRadioChoice() {
 
@@ -67,10 +69,6 @@ function displayRadioChoice() {
   paymentDetails.forEach((payment) => {
     payment.classList.add('hidden');
   });
-
-
-
-  let paymentMethod = '';
 
   // Find the newly selected radio
   paymentInputs.forEach((input) => {

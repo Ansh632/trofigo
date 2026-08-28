@@ -1,4 +1,4 @@
-import { foodItems } from "./food-data-order/food-data.js";
+import { foodItems, loadFoodItemsGrid} from "./food-data-order/food-data.js";
 import { cart } from "./cart.js";
 import { renderOrderSummary } from "./orderSummary/orderSummary.js";
 import { displayDeliveryInfo } from "./orderSummary/delivery-info.js";
@@ -61,11 +61,13 @@ function removeCartItems(){
 }
 
 
+loadFoodItemsGrid(() => {
+  renderedCart();
+  removeCartItems();
+  renderOrderSummary();
+  displayDeliveryInfo();
+})
 
-renderedCart();
-removeCartItems();
-renderOrderSummary();
-displayDeliveryInfo();
 
 
 

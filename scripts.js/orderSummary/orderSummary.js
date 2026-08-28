@@ -1,15 +1,12 @@
 import { cart } from "../cart.js";
 import { formatCurrency } from "../utils/money.js";
-import {
-  getTotalCartQuantity,
-  getOrderTotal
-} from "./order-calculations.js";
-
+import {getTotalCartQuantity,getOrderTotal} from "./order-calculations.js";
 import { placeOrder } from "../placeOrder.js";
+
 export function renderOrderSummary() {
   const totalCartQuantity = getTotalCartQuantity(cart);
 
-  const {
+   const {
     subtotal,
     deliveryFee,
     packagingFee,

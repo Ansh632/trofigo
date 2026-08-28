@@ -1,7 +1,9 @@
-import { foodItems } from "./food-data.js";
+import { foodItems ,loadFoodItemsGrid} from "./food-data.js";
 import { handleAddTocart, updateCartCount} from "../cart.js";
 
+loadFoodItemsGrid(renderedFoodItems);
 
+export function renderedFoodItems() {
 let foodItemHtml = '';
 
 foodItems.forEach((item) => {
@@ -63,5 +65,5 @@ document.querySelector('.js-food-list-container')
  
 });
 
-  
+}
   
