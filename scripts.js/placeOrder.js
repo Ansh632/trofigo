@@ -39,7 +39,9 @@ import { getOrderTotal } from "./orderSummary/order-calculations.js";
 
   placedAt:new Date().toISOString()
 };
- console.log(order)
+ 
+ localStorage.setItem('order',JSON.stringify(order));
+ window.location.href = "order-confirmation.html";
   });
  
 }

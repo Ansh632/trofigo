@@ -6,351 +6,1124 @@
 
   <title>Order Confirmed | FoodMart</title>
 
-  <link rel="stylesheet" href="styles/order-confirmation.css">
+<style>
+  * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+
+  background:
+    radial-gradient(
+      circle at 50% 20%,
+      #fff0d2 0%,
+      #f7e5c9 35%,
+      #ead8bd 70%,
+      #dfccb0 100%
+    );
+
+  color: #181818;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* TOP */
+
+.top {
+  min-height: 405px;
+
+  background:
+    radial-gradient(
+      circle at 50% 90%,
+      rgba(255, 155, 30, 0.28),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 10% 30%,
+      rgba(255, 111, 0, 0.08),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #0d0f10,
+      #1b1d1e
+    );
+
+  color: white;
+
+  border-bottom: 1px solid #333;
+}
+
+
+/* NAV */
+
+.nav {
+  max-width: 1050px;
+  margin: auto;
+
+  padding: 22px 24px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: bold;
+  color: #ff9f1c;
+}
+
+.home-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 17px;
+
+  border-radius: 22px;
+
+  background: #ffb72b;
+  color: #171717;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.home-button:hover {
+  background: #ffc44d;
+  transform: translateY(-2px);
+}
+
+.home-icon {
+  font-size: 16px;
+}
+
+
+/* HERO */
+
+.success-area {
+  max-width: 720px;
+
+  margin: auto;
+
+  padding: 38px 20px 120px;
+
+  text-align: center;
+}
+
+.success-circle {
+  width: 68px;
+  height: 68px;
+
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #baffc9,
+    #8ee5a5
+  );
+
+  color: #12632f;
+
+  font-size: 30px;
+  font-weight: bold;
+
+  box-shadow:
+    0 0 0 9px rgba(170, 240, 190, 0.08),
+    0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.success-label {
+  display: inline-block;
+
+  margin-top: 22px;
+
+  color: #8ee3a8;
+
+  font-size: 12px;
+  font-weight: bold;
+
+  letter-spacing: 1.5px;
+}
+
+.success-area h1 {
+  margin: 10px 0 12px;
+
+  font-size: 38px;
+
+  letter-spacing: -0.7px;
+}
+
+.success-area p {
+  margin: 0;
+
+  color: #b9b9b9;
+
+  line-height: 1.6;
+
+  font-size: 15px;
+}
+
+.hero-order-id {
+  display: inline-block;
+
+  margin-top: 22px;
+
+  padding: 9px 15px;
+
+  border: 1px solid #444;
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.04);
+
+  color: #ddd;
+
+  font-size: 13px;
+}
+
+
+/* CONTAINER */
+
+.container {
+  max-width: 780px;
+
+  margin: -90px auto 80px;
+
+  padding: 0 18px;
+
+  position: relative;
+  z-index: 5;
+}
+
+
+/* RECEIPT */
+
+.receipt {
+  overflow: hidden;
+
+  background: #fffdf8;
+
+  border: 1px solid #eadfce;
+
+  border-radius: 26px;
+
+  box-shadow:
+    0 30px 80px rgba(87, 54, 15, 0.25),
+    0 5px 20px rgba(0,0,0,0.08);
+}
+
+
+/* ETA */
+
+.eta-section {
+  padding: 32px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 30px;
+
+  border-bottom: 1px solid #ece7df;
+}
+
+.muted-title {
+  margin-bottom: 8px;
+
+  font-size: 11px;
+  font-weight: bold;
+
+  letter-spacing: 1.2px;
+
+  color: #99938b;
+}
+
+.eta-time {
+  font-size: 31px;
+  font-weight: bold;
+}
+
+.status-pill {
+  padding: 10px 16px;
+
+  border-radius: 24px;
+
+  background: #fff0d6;
+
+  color: #dd7414;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+
+/* TIMELINE */
+
+.timeline {
+  padding: 28px 32px;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  border-bottom: 1px solid #ece7df;
+}
+
+.timeline-step {
+  position: relative;
+  text-align: center;
+}
+
+.timeline-step::after {
+  content: "";
+
+  position: absolute;
+
+  top: 9px;
+  left: 50%;
+
+  width: 100%;
+  height: 2px;
+
+  background: #ddd8d0;
+
+  z-index: 0;
+}
+
+.timeline-step:last-child::after {
+  display: none;
+}
+
+.timeline-step.done::after {
+  background: #42a866;
+}
+
+.timeline-dot {
+  width: 20px;
+  height: 20px;
+
+  position: relative;
+  z-index: 2;
+
+  margin: auto;
+
+  border: 4px solid #fffdf8;
+
+  border-radius: 50%;
+
+  background: #d8d4cd;
+
+  box-shadow: 0 0 0 2px #d8d4cd;
+}
+
+.timeline-step.done .timeline-dot {
+  background: #36a35d;
+  box-shadow: 0 0 0 2px #36a35d;
+}
+
+.timeline-step.active .timeline-dot {
+  background: #ff931e;
+  box-shadow:
+    0 0 0 2px #ff931e,
+    0 0 15px rgba(255,147,30,0.35);
+}
+
+.timeline-label {
+  margin-top: 13px;
+
+  color: #77736e;
+
+  font-size: 12px;
+}
+
+.timeline-step.active .timeline-label {
+  color: #db7416;
+  font-weight: bold;
+}
+
+
+/* SECTIONS */
+
+.receipt-section {
+  padding: 29px 32px;
+
+  border-bottom: 1px solid #ece7df;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.section-header strong {
+  font-size: 20px;
+  color: #e77917;
+}
+
+
+/* FOOD */
+
+.food-item {
+  display: grid;
+
+  grid-template-columns: 46px 1fr auto;
+
+  gap: 15px;
+
+  align-items: center;
+
+  padding: 14px 0;
+}
+
+.food-number {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #fff0d6;
+
+  color: #d87011;
+
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.food-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.food-extra {
+  margin-top: 4px;
+
+  color: #96918a;
+
+  font-size: 12px;
+}
+
+.food-price {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* INFO */
+
+.info-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 35px;
+}
+
+.info-box {
+  position: relative;
+  padding-left: 48px;
+}
+
+.info-icon {
+  width: 36px;
+  height: 36px;
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.address-icon {
+  background: #e9f7ee;
+  color: #21864a;
+}
+
+.payment-icon {
+  background: #fff0d6;
+  color: #dd7414;
+}
+
+.info-title {
+  margin-bottom: 8px;
+
+  color: #99938b;
+
+  font-size: 11px;
+  font-weight: bold;
+
+  letter-spacing: 1px;
+}
+
+.info-main {
+  font-size: 15px;
+  font-weight: 600;
+
+  line-height: 1.6;
+}
+
+.info-sub {
+  margin-top: 4px;
+
+  color: #77736e;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+/* BILL */
+
+.bill-heading {
+  margin-bottom: 20px;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.bill-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 13px;
+
+  color: #6f6a64;
+
+  font-size: 14px;
+}
+
+.bill-row.final {
+  margin-top: 18px;
+
+  padding-top: 18px;
+
+  border-top: 1px dashed #ccc5ba;
+
+  color: #181818;
+
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.bill-row.final span:last-child {
+  color: #d97013;
+}
+
+
+/* BOTTOM */
+
+.receipt-bottom {
+  padding: 24px 32px;
+
+  background: #f7f2e9;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.date {
+  color: #837d74;
+  font-size: 13px;
+}
+
+.order-more-button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 12px 20px;
+
+  border-radius: 25px;
+
+  background: #17191a;
+  color: #ffb72b;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.order-more-button:hover {
+  background: #272a2c;
+  transform: translateY(-1px);
+}
+
+.bottom-message {
+  margin-top: 25px;
+
+  text-align: center;
+
+  color: #777;
+
+  font-size: 12px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .nav {
+    padding: 18px 16px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .home-button {
+    padding: 9px 13px;
+  }
+
+  .success-area {
+    padding-bottom: 100px;
+  }
+
+  .success-area h1 {
+    font-size: 29px;
+  }
+
+  .container {
+    margin-top: -60px;
+    padding: 0 12px;
+  }
+
+  .eta-section {
+    padding: 25px 20px;
+
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline {
+    padding: 25px 15px;
+  }
+
+  .timeline-label {
+    font-size: 10px;
+  }
+
+  .receipt-section {
+    padding: 25px 20px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .receipt-bottom {
+    padding: 22px 20px;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 15px;
+  }
+
+  .order-more-button {
+    justify-content: center;
+  }
+}
+
+</style>
 </head>
+
 
 <body>
 
-  <header class="header">
 
-    <div class="header-left">
-      <a href="index.html" class="logo">
+  <!-- =========================================
+       DARK HEADER / HERO
+  ========================================== -->
+
+  <section class="top">
+
+
+    <nav class="nav">
+
+      <a href="foodOrderingSys.html" class="logo">
         FoodMart
       </a>
-    </div>
 
-    <div class="header-right">
-      <a href="index.html" class="home-link">
-        Back to Home
+
+      <a href="foodOrderingSys.html" class="home-button">
+
+        <span class="home-icon">
+          ⌂
+        </span>
+
+        <span>
+          Home
+        </span>
+
       </a>
-    </div>
 
-  </header>
+    </nav>
 
 
-  <main class="order-page">
 
-    <section class="order-success">
+    <div class="success-area">
 
-      <div class="success-icon">
+
+      <div class="success-circle">
         ✓
       </div>
 
-      <h1>Order Confirmed!</h1>
 
-      <p class="success-message">
-        Your food is being prepared and will be on its way soon.
+      <div class="success-label">
+        ORDER CONFIRMED
+      </div>
+
+
+      <h1>
+        Your food is on its way.
+      </h1>
+
+
+      <p>
+        Nice choice,
+        <span class="js-customer-name">
+          Ansh
+        </span>.
+
+        Your order has reached the kitchen
+        and is now being prepared.
       </p>
 
-      <div class="order-number">
+
+      <div class="hero-order-id js-order-id">
         Order #FM1024
       </div>
 
-    </section>
+
+    </div>
+
+  </section>
 
 
-    <section class="delivery-status">
 
-      <h2>Your order journey</h2>
+  <!-- =========================================
+       ORDER RECEIPT
+  ========================================== -->
 
-      <div class="status-container">
+  <main class="container">
 
-        <div class="status-step active">
 
-          <div class="status-circle">
-            ✓
+    <article class="receipt">
+
+
+      <!-- DELIVERY TIME -->
+
+      <section class="eta-section">
+
+        <div>
+
+          <div class="muted-title">
+            EXPECTED DELIVERY
           </div>
 
-          <div class="status-info">
-            <div class="status-title">
-              Order Confirmed
-            </div>
-
-            <div class="status-description">
-              We received your order
-            </div>
-          </div>
-
-        </div>
-
-
-        <div class="status-line"></div>
-
-
-        <div class="status-step">
-
-          <div class="status-circle">
-            2
-          </div>
-
-          <div class="status-info">
-            <div class="status-title">
-              Preparing Food
-            </div>
-
-            <div class="status-description">
-              The restaurant is preparing your meal
-            </div>
+          <div class="eta-time">
+            30 - 40 min
           </div>
 
         </div>
 
 
-        <div class="status-line"></div>
-
-
-        <div class="status-step">
-
-          <div class="status-circle">
-            3
-          </div>
-
-          <div class="status-info">
-            <div class="status-title">
-              Out for Delivery
-            </div>
-
-            <div class="status-description">
-              Your order is heading your way
-            </div>
-          </div>
-
-        </div>
-
-
-        <div class="status-line"></div>
-
-
-        <div class="status-step">
-
-          <div class="status-circle">
-            4
-          </div>
-
-          <div class="status-info">
-            <div class="status-title">
-              Delivered
-            </div>
-
-            <div class="status-description">
-              Enjoy your meal!
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <div class="order-layout">
-
-      <section class="order-card order-items-card">
-
-        <div class="card-header">
-          <h2>Your Order</h2>
-
-          <span class="item-count">
-            3 items
-          </span>
-        </div>
-
-
-        <div class="order-item">
-
-          <div class="item-image-container">
-
-            <img
-              src="images/burger.jpg"
-              alt="Burger"
-              class="item-image"
-            >
-
-          </div>
-
-
-          <div class="item-details">
-
-            <div class="item-name">
-              Classic Chicken Burger
-            </div>
-
-            <div class="item-description">
-              Grilled chicken, lettuce, cheese and special sauce
-            </div>
-
-            <div class="item-bottom">
-
-              <span class="item-quantity">
-                Qty: 2
-              </span>
-
-              <span class="item-price">
-                ₹398
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="order-item">
-
-          <div class="item-image-container">
-
-            <img
-              src="images/pizza.jpg"
-              alt="Pizza"
-              class="item-image"
-            >
-
-          </div>
-
-
-          <div class="item-details">
-
-            <div class="item-name">
-              Farmhouse Pizza
-            </div>
-
-            <div class="item-description">
-              Loaded with fresh vegetables and mozzarella
-            </div>
-
-            <div class="item-bottom">
-
-              <span class="item-quantity">
-                Qty: 1
-              </span>
-
-              <span class="item-price">
-                ₹349
-              </span>
-
-            </div>
-
-          </div>
-
+        <div class="status-pill">
+          PREPARING
         </div>
 
       </section>
 
 
-      <aside class="order-sidebar">
 
-        <section class="order-card delivery-card">
+      <!-- ORDER TRACKER -->
 
-          <h2>Delivery Details</h2>
+      <section class="timeline">
 
-          <div class="delivery-time">
 
-            <div class="delivery-label">
-              Estimated delivery
-            </div>
+        <div class="timeline-step done">
 
-            <div class="delivery-time-value">
-              30 - 40 min
-            </div>
+          <div class="timeline-dot"></div>
 
+          <div class="timeline-label">
+            Placed
           </div>
 
+        </div>
 
-          <div class="address-section">
 
-            <h3>Delivering to</h3>
 
-            <div class="customer-name">
-              Ansh
-            </div>
+        <div class="timeline-step active">
 
-            <div class="customer-address">
-              21 Food Street,<br>
-              Mumbai, Maharashtra<br>
-              400001
-            </div>
+          <div class="timeline-dot"></div>
 
-            <div class="customer-phone">
-              +91 98765 43210
-            </div>
-
+          <div class="timeline-label">
+            Preparing
           </div>
 
-        </section>
+        </div>
 
 
-        <section class="order-card payment-card">
 
-          <h2>Payment</h2>
+        <div class="timeline-step">
 
-          <div class="payment-method">
+          <div class="timeline-dot"></div>
 
-            <div class="payment-icon">
-              ₹
+          <div class="timeline-label">
+            On the way
+          </div>
+
+        </div>
+
+
+
+        <div class="timeline-step">
+
+          <div class="timeline-dot"></div>
+
+          <div class="timeline-label">
+            Delivered
+          </div>
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- ORDER ITEMS -->
+      <div class="js-order-receipt">
+
+     
+      <section class="receipt-section">
+
+
+        <div class="section-header">
+
+          <h2>
+            Your order
+          </h2>
+
+          <strong class="js-order-total">
+            ₹839
+          </strong>
+
+        </div>
+
+
+
+        <div class="js-order-items">
+
+
+          <!-- ITEM 1 -->
+
+          <div class="food-item">
+
+            <div class="food-number">
+              2×
             </div>
 
             <div>
 
-              <div class="payment-name">
-                Cash on Delivery
+              <div class="food-name">
+                Classic Chicken Burger
               </div>
 
-              <div class="payment-status">
-                Pay when your order arrives
+              <div class="food-extra">
+                Grilled chicken burger
               </div>
+
+            </div>
+
+            <div class="food-price">
+              ₹398
+            </div>
+
+          </div>
+
+
+
+          <!-- ITEM 2 -->
+
+          <div class="food-item">
+
+            <div class="food-number">
+              1×
+            </div>
+
+            <div>
+
+              <div class="food-name">
+                Farmhouse Pizza
+              </div>
+
+              <div class="food-extra">
+                Vegetables & mozzarella
+              </div>
+
+            </div>
+
+            <div class="food-price">
+              ₹349
+            </div>
+
+          </div>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- DELIVERY + PAYMENT -->
+
+      <section class="receipt-section">
+
+
+        <div class="info-grid">
+
+
+          <!-- ADDRESS -->
+
+          <div class="info-box">
+
+            <div class="info-icon address-icon">
+              ●
+            </div>
+
+
+            <div class="info-title">
+              DELIVERY ADDRESS
+            </div>
+
+
+            <div class="info-main js-customer-name">
+              Ansh
+            </div>
+
+
+            <div class="info-sub js-delivery-address">
+
+              21 Food Street<br>
+
+              Mumbai, Maharashtra<br>
+
+              400001<br>
+
+              +91 98765 43210
 
             </div>
 
           </div>
 
-        </section>
 
 
-        <section class="order-card bill-card">
+          <!-- PAYMENT -->
 
-          <h2>Bill Details</h2>
+          <div class="info-box">
 
-          <div class="bill-row">
-            <span>Item Total</span>
-            <span>₹747</span>
+            <div class="info-icon payment-icon">
+              ₹
+            </div>
+
+
+            <div class="info-title">
+              PAYMENT
+            </div>
+
+
+            <div class="info-main js-payment-method">
+              Cash on Delivery
+            </div>
+
+
+            <div class="info-sub">
+              Pay when your order arrives.
+            </div>
+
           </div>
 
-          <div class="bill-row">
-            <span>Delivery Fee</span>
-            <span>₹40</span>
-          </div>
 
-          <div class="bill-row">
-            <span>Platform Fee</span>
-            <span>₹5</span>
-          </div>
-
-          <div class="bill-row">
-            <span>Taxes</span>
-            <span>₹38</span>
-          </div>
-
-          <div class="bill-divider"></div>
-
-          <div class="bill-row bill-total">
-            <span>Total Paid</span>
-            <span>₹830</span>
-          </div>
-
-        </section>
+        </div>
 
 
-        <a href="index.html" class="order-again-button">
+      </section>
+
+
+
+      <!-- BILL -->
+
+      <section class="receipt-section">
+
+
+        <div class="bill-heading">
+
+          <h2>
+            Bill summary
+          </h2>
+
+        </div>
+
+
+
+        <div class="bill-row">
+
+          <span>
+            Item total
+          </span>
+
+          <span class="js-subtotal">
+            ₹747
+          </span>
+
+        </div>
+
+
+
+        <div class="bill-row">
+
+          <span>
+            Delivery fee
+          </span>
+
+          <span class="js-delivery-fee">
+            ₹40
+          </span>
+
+        </div>
+
+
+
+        <div class="bill-row">
+
+          <span>
+            Packaging fee
+          </span>
+
+          <span class="js-packaging-fee">
+            ₹10
+          </span>
+
+        </div>
+
+
+
+        <div class="bill-row">
+
+          <span>
+            Estimated tax
+          </span>
+
+          <span class="js-tax">
+            ₹42
+          </span>
+
+        </div>
+
+
+
+        <div class="bill-row final">
+
+          <span>
+            Total
+          </span>
+
+          <span class="js-order-total">
+            ₹839
+          </span>
+
+        </div>
+
+
+      </section>
+       </div>
+
+
+      <!-- BOTTOM -->
+
+      <div class="receipt-bottom">
+
+
+        <span class="date js-order-date">
+          Ordered today
+        </span>
+
+
+        <a
+          href="foodOrderingSys.html"
+          class="order-more-button"
+        >
+
+          <span>
+            +
+          </span>
+
           Order More Food
+
         </a>
 
-      </aside>
 
+      </div>
+
+
+    </article>
+
+
+
+    <div class="bottom-message">
+      FoodMart · Fresh food, delivered to your door
     </div>
+
 
   </main>
 
+<script type="module" src="scripts.js/order-confirmation.js"></script>
 </body>
 </html>
