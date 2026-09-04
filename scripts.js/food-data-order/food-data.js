@@ -1,5 +1,6 @@
 export let foodItems = [];
 
+/*
 export function loadFoodItemsGrid(callback) {
   const xhr = new XMLHttpRequest();
    xhr.open('GET', 'http://localhost:3000');
@@ -9,4 +10,21 @@ export function loadFoodItemsGrid(callback) {
   });
   xhr.send();
 
+}
+
+*/
+
+//started using fetch now
+
+export function fetchFoodData() {
+  const promise = fetch('http://localhost:3000');
+
+  return promise
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      foodItems = data;
+      return foodItems;
+    });
 }

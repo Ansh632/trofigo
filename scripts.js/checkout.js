@@ -1,4 +1,4 @@
-import { foodItems, loadFoodItemsGrid} from "./food-data-order/food-data.js";
+import { foodItems,fetchFoodData} from "./food-data-order/food-data.js";
 import { cart } from "./cart.js";
 import { renderOrderSummary } from "./orderSummary/orderSummary.js";
 import { displayDeliveryInfo } from "./orderSummary/delivery-info.js";
@@ -61,14 +61,65 @@ function removeCartItems(){
 }
 
 
-loadFoodItemsGrid(() => {
+/*
+new Promise((resolve) => {
+  loadFoodItemsGrid(() => {
+    resolve();
+  });
+})
+.then(() => {
   renderedCart();
   removeCartItems();
   renderOrderSummary();
   displayDeliveryInfo();
+});
+
+```js
+// Create a Promise so we can wait for loadFoodItemsGrid()
+// to finish loading the food data from the server.
+new Promise((resolve) => {
+
+  // loadFoodItemsGrid() is asynchronous because it uses XMLHttpRequest.
+  // It calls this callback only after the food data has finished loading.
+  loadFoodItemsGrid(() => {
+
+    // Resolve the Promise once the food data is available.
+    // This allows the .then() below to start running.
+    resolve();
+  });
+
 })
+.then(() => {
+
+  // Everything below is synchronous, so these functions
+  // can be called together inside the same .then().
+
+  // Render the cart after foodItems has been loaded,
+  // because this function needs food details like name,
+  // image, and price.
+  renderedCart();
+
+  // Attach the remove-item event listener after the cart
+  // HTML has already been rendered into the page.
+  removeCartItems();
+
+  // Render the order summary after food data is available,
+  // because the calculations use food item prices.
+  renderOrderSummary();
+
+  // Set up the delivery/address information section.
+  displayDeliveryInfo();
+});
+*/
 
 
+
+fetchFoodData().then(() => {
+  renderedCart();
+  removeCartItems();
+  renderOrderSummary();
+  displayDeliveryInfo();
+});
 
 
  

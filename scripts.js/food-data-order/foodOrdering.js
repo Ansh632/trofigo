@@ -1,7 +1,7 @@
-import { foodItems ,loadFoodItemsGrid} from "./food-data.js";
-import { handleAddTocart, updateCartCount} from "../cart.js";
+import { foodItems,fetchFoodData} from "./food-data.js";
+import { handleAddTocart,updateCartCount} from "../cart.js";
 
-loadFoodItemsGrid(renderedFoodItems);
+fetchFoodData().then(renderedFoodItems);
 
 export function renderedFoodItems() {
 let foodItemHtml = '';
