@@ -1,3 +1,98 @@
+import { restaurants } from "../resturant-data/resturant-data.js";
+
+function renderRestaurants() {
+  let restaurantHtml = '';
+
+  restaurants.forEach((restaurant) => {
+    restaurantHtml += `
+      <article
+        class="restaurant-card js-restaurant-card"
+        data-restaurant-id="${restaurant.id}"
+      >
+
+        <div class="restaurant-image-container">
+
+          <img
+            class="restaurant-image"
+            src="${restaurant.image}"
+            alt="${restaurant.name}"
+          >
+
+          <div class="rating-badge">
+            <span class="rating-star">★</span>
+            ${restaurant.rating.stars}
+          </div>
+
+          <div class="time-badge">
+            ${restaurant.deliveryTime}
+          </div>
+
+        </div>
+
+        <div class="restaurant-info">
+
+          <div class="restaurant-top-row">
+            <div>
+
+              <h3 class="restaurant-name">
+                ${restaurant.name}
+              </h3>
+
+              <p class="restaurant-tagline">
+                ${restaurant.description}
+              </p>
+
+            </div>
+
+            <div class="restaurant-arrow">
+              →
+            </div>
+          </div>
+
+          <div class="restaurant-cuisines">
+            ${restaurant.cuisines
+              .map((cuisine) => `
+                <span class="cuisine-tag">
+                  ${cuisine}
+                </span>
+              `)
+              .join('')}
+          </div>
+
+          <div class="restaurant-footer">
+
+            <div>
+              <div class="delivery-label">
+                DELIVERY
+              </div>
+
+              <div class="delivery-fee">
+                ${
+                  restaurant.deliveryFee === 0
+                    ? 'FREE'
+                    : `₹${restaurant.deliveryFee} fee`
+                }
+              </div>
+            </div>
+
+            <div class="restaurant-status">
+              ${restaurant.isOpen ? 'OPEN NOW' : 'CLOSED'}
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+    `;
+  });
+
+  document.querySelector('.js-restaurant-grid').innerHTML = restaurantHtml;
+}
+
+//renderRestaurants();
+
+/*
 import { foodItems,fetchFoodData} from "./food-data.js";
 import { handleAddTocart,updateCartCount} from "../cart.js";
 
@@ -66,4 +161,4 @@ document.querySelector('.js-food-list-container')
 });
 
 }
-  
+*/

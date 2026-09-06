@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FoodMart - Checkout</title>
+
+ <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #17191a;
+      --ink-soft: #242627;
+      --cream: #f6efe4;
+      --card: #fffdf9;
+      --line: #eadfce;
+      --orange: #ff9f1c;
+      --orange-light: #ffb12b;
+      --muted: #77716a;
+      --green: #258247;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1c1c1c;
+      background:
+        radial-gradient(circle at 50% 0%, #fff1d7 0%, #f7ead5 30%, #f5efe6 62%, #f4f1eb 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* =========================
+       CHECKOUT HEADER
+    ========================== */
+
+    .checkout-header {
+      width: 100%;
+      min-height: 82px;
+      color: white;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(255, 159, 28, 0.18), transparent 30%),
+        linear-gradient(135deg, #0d0f10, #181a1b 55%, #202122);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .checkout-header-content {
+      max-width: 1180px;
+      min-height: 82px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .checkout-logo a {
+      color: var(--orange);
+      text-decoration: none;
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .checkout-title {
+      text-align: center;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .checkout-title span {
+      display: block;
+      margin-top: 4px;
+    }
+
+    .back-to-cart {
+      color: #cfcfcf;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .back-to-cart:hover {
+      color: var(--orange-light);
+    }
+
+    .secure-checkout {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 7px;
+      color: #d8d8d8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lock-icon {
+      font-size: 16px;
+    }
+
+    /* =========================
+       MAIN
+    ========================== */
+
+    .checkout-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .page-title {
+      margin: 0 0 10px;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -1.6px;
+      color: #1d1f20;
+    }
+
+    .page-title::after {
+      content: "Everything look good? Finish your order below.";
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+
+    /* =========================
+       LAYOUT
+    ========================== */
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 355px;
+      gap: 28px;
+      align-items: start;
+      margin-top: 34px;
+    }
+
+    .order-section {
+      min-width: 0;
+    }
+
+    .section-title {
+      padding: 20px 22px 15px;
+      color: #262626;
+      background: transparent;
+      border: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    /* =========================
+       ORDER ITEMS
+    ========================== */
+
+    .order-items,
+    .delivery-box,
+    .payment-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow:
+        0 14px 34px rgba(76, 49, 17, 0.07),
+        0 2px 8px rgba(0, 0, 0, 0.025);
+      overflow: hidden;
+    }
+
+    .order-item {
+      display: flex;
+      gap: 20px;
+      padding: 22px;
+      border-bottom: 1px solid #eee5d8;
+    }
+
+    .order-item:last-child {
+      border-bottom: 0;
+    }
+
+    .item-image-container {
+      width: 150px;
+      height: 125px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #faf5ed;
+    }
+
+    .item-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      margin: 0 0 7px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .item-price {
+      margin-bottom: 7px;
+      color: #1c1c1c;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .item-restaurant {
+      margin-bottom: 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .quantity-select {
+      padding: 8px 11px;
+      border: 1px solid #d8cbb9;
+      border-radius: 10px;
+      background: #fffaf3;
+      color: #2a2a2a;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .quantity-select:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.12);
+    }
+
+    .remove-button {
+      border: none;
+      background: none;
+      color: #a75a10;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .remove-button:hover {
+      color: #7f3d00;
+      text-decoration: underline;
+    }
+
+    /* =========================
+       DELIVERY
+    ========================== */
+
+    .delivery-section,
+    .payment-section {
+      margin-top: 28px;
+    }
+
+    .delivery-box,
+    .payment-box {
+      padding: 22px;
+      overflow: visible;
+    }
+
+    .delivery-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 13px;
+    }
+
+    .change-button {
+      border: 1px solid #e4cba7;
+      border-radius: 16px;
+      padding: 7px 11px;
+      background: #fff6e8;
+      color: #a85f17;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .change-button:hover {
+      background: #ffedd2;
+    }
+
+    .address {
+      color: #655f58;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .address-form {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee3d3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .address-form input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d6c8b6;
+      border-radius: 10px;
+      background: #fffdf9;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .address-form input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.12);
+    }
+
+    .address-form input[name="address"] {
+      grid-column: 1 / -1;
+    }
+
+    .address-form button[type="submit"] {
+      grid-column: 1 / -1;
+      justify-self: start;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 18px;
+      background: var(--orange-light);
+      color: #181818;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .address-form button[type="submit"]:hover {
+      background: #ffc04a;
+    }
+
+    /* =========================
+       PAYMENT
+    ========================== */
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 2px;
+      border-bottom: 1px solid #f0e7dc;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .payment-option:last-of-type {
+      border-bottom: 0;
+    }
+
+    .payment-option input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--orange);
+    }
+
+
+    /* Selected payment option */
+    .payment-option {
+      padding: 13px 14px;
+      border-radius: 12px;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .payment-option:has(input:checked) {
+      background: #1b1d1e;
+      color: #ffffff;
+    }
+
+    .payment-option:has(input:checked) input {
+      accent-color: #ff9f1c;
+    }
+
+    .payment-option:has(input:checked) span {
+      color: #ffffff;
+    }
+
+    .js-card-payment,
+    .js-upi-payment,
+    .js-cash-payment {
+      width: 100%;
+      margin-top: 16px;
+      padding: 18px;
+      border: 1px solid #eadfce;
+      border-radius: 14px;
+      background: #faf4ea;
+    }
+
+    .payment-details-title {
+      margin-bottom: 16px;
+      color: #242424;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .js-card-payment .card-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    .js-card-payment .card-field label {
+      color: #4e4842;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .js-card-payment .card-field input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d6c8b6;
+      border-radius: 9px;
+      background: white;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .js-card-payment .card-field input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 159, 28, 0.12);
+    }
+
+    .js-card-payment .card-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .js-card-payment .card-row .card-field {
+      margin-bottom: 0;
+    }
+
+    .upi-img {
+      width: min(220px, 100%);
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      display: block;
+      margin: 18px auto;
+      border-radius: 10px;
+    }
+
+    .payment-instruction,
+    .js-cash-payment p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* =========================
+       ORDER SUMMARY
+    ========================== */
+
+
+
+    .js-order-summary {
+      position: sticky;
+      top: 24px;
+      min-width: 0;
+    }
+
+    .order-summary {
+      width: 100%;
+      padding: 26px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 159, 28, 0.16), transparent 34%),
+        linear-gradient(145deg, #17191a, #202223);
+      color: #ffffff;
+      box-shadow:
+        0 20px 45px rgba(38, 28, 17, 0.18),
+        0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .summary-title {
+      margin: 0 0 24px;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 15px;
+      color: #d7d7d7;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .summary-row span:last-child {
+      flex-shrink: 0;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .subtotal {
+      margin-top: 8px;
+      padding-top: 17px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .total {
+      margin-top: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      color: #ffb12b;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .total span:last-child {
+      color: #ffb12b;
+    }
+
+    .place-order-button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 24px;
+      background: var(--orange-light);
+      color: #171717;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .place-order-button:hover {
+      background: #ffc24d;
+      transform: translateY(-1px);
+    }
+
+    .secure-message {
+      margin-top: 14px;
+      color: #8b8379;
+      text-align: center;
+      font-size: 11px;
+    }
+
+
+    .order-summary .place-order-button {
+      background: #ffb12b;
+      color: #171717;
+      box-shadow: 0 8px 20px rgba(255, 159, 28, 0.14);
+    }
+
+    .order-summary .place-order-button:hover {
+      background: #ffc24d;
+    }
+
+    .order-summary .secure-message {
+      color: #9f9f9f;
+    }
+
+    /* =========================
+       TABLET
+    ========================== */
+
+    @media (max-width: 900px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+
+
+      .js-order-summary {
+        position: static;
+        order: -1;
+      }
+
+      .checkout-header-content {
+        grid-template-columns: 1fr auto;
+      }
+
+      .secure-checkout {
+        display: none;
+      }
+    }
+
+    /* =========================
+       MOBILE
+    ========================== */
+
+    @media (max-width: 600px) {
+      .checkout-header-content {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 16px;
+      }
+
+      .checkout-logo a {
+        font-size: 24px;
+      }
+
+      .checkout-title {
+        font-size: 15px;
+        text-align: right;
+      }
+
+      .checkout-main {
+        padding: 36px 14px 55px;
+      }
+
+      .page-title {
+        font-size: 32px;
+      }
+
+      .checkout-layout {
+        margin-top: 26px;
+        gap: 18px;
+      }
+
+      .section-title {
+        padding: 17px 5px 12px;
+        font-size: 18px;
+      }
+
+      .order-item {
+        flex-direction: column;
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .item-image-container {
+        width: 100%;
+        height: 190px;
+      }
+
+      .delivery-box,
+      .payment-box {
+        padding: 17px;
+      }
+
+      .address-form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .address-form input[name="address"],
+      .address-form button[type="submit"] {
+        grid-column: auto;
+      }
+
+      .address-form button[type="submit"] {
+        width: 100%;
+      }
+
+      .js-card-payment .card-row {
+        grid-template-columns: 1fr;
+      }
+
+      .order-summary {
+        padding: 20px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Checkout Header -->
+  <header class="checkout-header">
+
+    <div class="checkout-header-content">
+
+      <!-- Logo -->
+      <div class="checkout-logo">
+        <a href="foodOrderingSys.html">FoodMart</a>
+      </div>
+
+      <!-- Checkout title -->
+      <div class="checkout-title">
+        Checkout
+        <span>
+          <a href="foodOrderingSys.html" class="back-to-cart js-back-to-cart">0 items</a>
+        </span>
+      </div>
+
+      <!-- Secure checkout -->
+      <div class="secure-checkout">
+        <span class="lock-icon">🔒</span>
+        <span>Secure Checkout</span>
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- Main Content -->
+  <main class="checkout-main">
+
+    <h1 class="page-title">
+      Review your order
+    </h1>
+
+
+    <div class="checkout-layout">
+
+      <!-- LEFT SIDE -->
+      <section class="order-section">
+
+        <div class="section-title">
+          Your Items
+        </div>
+
+        <div class="order-items js-order-items">
+
+          <!-- Hardcoded preview items.
+               Your real checkout.js can replace these when it renders the cart. -->
+
+          <article class="order-item">
+            <div class="item-image-container">
+              <img
+                class="item-image"
+                src="images/restaurants/firecrust.jpg"
+                alt="Margherita Pizza"
+              >
+            </div>
+
+            <div class="item-details">
+              <h3 class="item-name">Margherita Pizza</h3>
+
+              <div class="item-price">
+                ₹249.00
+              </div>
+
+              <div class="item-restaurant">
+                From FIRECRUST
+              </div>
+
+              <div class="item-actions">
+                <select class="quantity-select">
+                  <option>Qty: 1</option>
+                  <option>Qty: 2</option>
+                  <option>Qty: 3</option>
+                </select>
+
+                <button class="remove-button">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="order-item">
+            <div class="item-image-container">
+              <img
+                class="item-image"
+                src="images/restaurants/stacked.jpg"
+                alt="Classic Smash Burger"
+              >
+            </div>
+
+            <div class="item-details">
+              <h3 class="item-name">Classic Smash Burger</h3>
+
+              <div class="item-price">
+                ₹189.00
+              </div>
+
+              <div class="item-restaurant">
+                From STACKED.
+              </div>
+
+              <div class="item-actions">
+                <select class="quantity-select">
+                  <option>Qty: 1</option>
+                  <option selected>Qty: 2</option>
+                  <option>Qty: 3</option>
+                </select>
+
+                <button class="remove-button">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="order-item">
+            <div class="item-image-container">
+              <img
+                class="item-image"
+                src="images/restaurants/bombay-bowl.jpg"
+                alt="Chicken Biryani Bowl"
+              >
+            </div>
+
+            <div class="item-details">
+              <h3 class="item-name">Chicken Biryani Bowl</h3>
+
+              <div class="item-price">
+                ₹279.00
+              </div>
+
+              <div class="item-restaurant">
+                From BOMBAY BOWL
+              </div>
+
+              <div class="item-actions">
+                <select class="quantity-select">
+                  <option>Qty: 1</option>
+                  <option>Qty: 2</option>
+                  <option>Qty: 3</option>
+                </select>
+
+                <button class="remove-button">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+
+        <!-- Delivery section -->
+        
+       <div class="delivery-section js-delivery-section">
+
+  <div class="section-title">
+    Delivery Information
+  </div>
+
+  <div class="delivery-box">
+
+    <div class="delivery-row">
+      <div>
+        <strong>Deliver to:</strong>
+      </div>
+
+    <button class="change-button js-change-btn">
+      Change
+    </button>
+    </div>
+
+    <!-- Current/displayed address -->
+    <div class="address js-address">
+      John Doe<br>
+      123 Main Street<br>
+      Mumbai, Maharashtra 400001<br>
+      India
+    </div>
+
+    <!-- Change address form -->
+    <form class="address-form js-address-form" style="display: none;">
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Name"
+        required
+      >
+
+      <input
+        type="tel"
+        name="mobileNo"
+        placeholder="Phone number"
+        maxlength="10"
+        required
+      >
+
+      <input
+        type="text"
+        name="address"
+        placeholder="Address"
+        required
+      >
+
+      <input
+        type="text"
+        name="city"
+        placeholder="City"
+        required
+      >
+
+      <input
+        type="text"
+        name="pincode"
+        placeholder="Pincode"
+        maxlength="6"
+        required
+      >
+
+      <button type="submit">
+        Save Address
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+
+        <!-- Payment section -->
+
+        <div class="payment-section">
+
+          <div class="section-title">
+            Payment Method
+          </div>
+
+          <div class="payment-box">
+
+            <label class="payment-option">
+
+              <input
+                type="radio"
+                name="payment"
+                value="card"
+              >
+
+              <span>
+                Credit / Debit Card
+              </span>
+
+            </label>
+
+
+            <label class="payment-option">
+
+              <input
+                type="radio"
+                name="payment"
+                value="upi"
+              >
+
+              <span>
+                UPI
+              </span>
+
+            </label>
+
+
+            <label class="payment-option">
+
+              <input
+                type="radio"
+                name="payment"
+                value="cash"
+                checked
+              >
+
+              <span>
+                Cash on Delivery
+              </span>
+
+            </label>
+            <!-- UPI Payment -->
+<div class="payment-details js-upi-payment hidden">
+
+  <div class="payment-details-title">
+    Pay with UPI
+  </div>
+
+  <div class="upi-qr">
+    <img class="upi-img" src="assets/GooglePay_QR.png" alt="UPI QR Code">
+  </div>
+
+  <div class="payment-instruction">
+    Scan the QR code using your UPI app
+  </div>
+
+</div>
+
+
+<!-- Card Payment -->
+<div class="payment-details js-card-payment hidden">
+
+  <div class="payment-details-title">
+    Card Details
+  </div>
+
+  <div class="card-field">
+    <label for="card-number">Card Number</label>
+    <input
+      type="text"
+      id="card-number"
+      placeholder="1234 5678 9012 3456"
+      maxlength="19"
+    >
+  </div>
+
+  <div class="card-field">
+    <label for="card-name">Name on Card</label>
+    <input
+      type="text"
+      id="card-name"
+      placeholder="Enter name on card"
+    >
+  </div>
+
+  <div class="card-row">
+
+    <div class="card-field">
+      <label for="card-expiry">Expiry</label>
+      <input
+        type="text"
+        id="card-expiry"
+        placeholder="MM/YY"
+        maxlength="5"
+      >
+    </div>
+
+    <div class="card-field">
+      <label for="card-cvv">CVV</label>
+      <input
+        type="password"
+        id="card-cvv"
+        placeholder="CVV"
+        maxlength="3"
+      >
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Cash Payment -->
+<div class="payment-details js-cash-payment">
+
+  <div class="payment-details-title">
+    Cash on Delivery
+  </div>
+
+  <p>
+    You will pay when your order is delivered.
+  </p>
+
+</div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- RIGHT SIDE -->
+      <aside class="js-order-summary">
+
+        <!-- Visible fallback/preview.
+             renderOrderSummary() will replace this content when checkout.js runs. -->
+        <div class="order-summary">
+          <h2 class="summary-title">Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Items (3):</span>
+            <span>₹540.00</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery fee:</span>
+            <span>₹25.00</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Packaging fee:</span>
+            <span>₹10.00</span>
+          </div>
+
+          <div class="summary-row subtotal">
+            <span>Total before tax:</span>
+            <span>₹575.00</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Estimated tax:</span>
+            <span>₹28.75</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Order total:</span>
+            <span>₹603.75</span>
+          </div>
+
+          <button class="place-order-button js-place-order-btn">
+            Place your order
+          </button>
+
+          <div class="secure-message">
+            🔒 Your payment information is secure.
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+
+  
+  <script type="module" src="scripts.js/checkout.js"></script>
+
+</body>
+</html>

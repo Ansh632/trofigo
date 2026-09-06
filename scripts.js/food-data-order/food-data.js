@@ -17,7 +17,7 @@ export function loadFoodItemsGrid(callback) {
 //started using fetch now
 
 export function fetchFoodData() {
-  const promise = fetch('http://localhost:3000');
+  const promise = fetch('http://localhost:3000/api/foods');
 
   return promise
     .then((response) => {
