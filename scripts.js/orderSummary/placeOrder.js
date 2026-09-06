@@ -1,7 +1,7 @@
-import { cart } from "./cart.js"
+import { cart } from "../cart.js"
 import { foodItems } from "./food-data-order/food-data.js";
-import { userDetails , paymentMethod} from "./orderSummary/delivery-info.js";
-import { getOrderTotal } from "./orderSummary/order-calculations.js";
+import { userDetails , paymentMethod} from "./delivery-info.js";
+import { getOrderTotal } from "./order-calculations.js";
 
  export function placeOrder() {
     const placeOrderBtn = document.querySelector('.js-place-order-btn');

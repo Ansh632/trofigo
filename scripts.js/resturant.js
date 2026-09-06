@@ -1,4 +1,4 @@
-import { restaurants } from "../resturant-data/resturant-data.js";
+import { restaurants } from "./resturant-data/resturant-data.js";
 
 function renderRestaurants() {
   let restaurantHtml = '';
@@ -90,7 +90,7 @@ function renderRestaurants() {
   document.querySelector('.js-restaurant-grid').innerHTML = restaurantHtml;
 }
 
-//renderRestaurants();
+renderRestaurants();
 
 /*
 import { foodItems,fetchFoodData} from "./food-data.js";
