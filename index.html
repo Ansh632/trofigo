@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FoodMart | Choose a Restaurant</title>
+
+  <style>
+
+    /* =========================
+       GENERAL
+    ========================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 50% 0%,
+          #fff1d7 0%,
+          #f7ead5 32%,
+          #f5efe6 65%,
+          #f4f1eb 100%
+        );
+
+      color: #1c1c1c;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    /* =========================
+       HERO / HEADER
+    ========================== */
+
+    .top-section {
+      min-height: 430px;
+
+      background:
+        radial-gradient(
+          circle at 75% 40%,
+          rgba(255, 145, 30, 0.25),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 15% 75%,
+          rgba(255, 177, 71, 0.12),
+          transparent 30%
+        ),
+        linear-gradient(
+          135deg,
+          #0d0f10,
+          #181a1b 55%,
+          #202122
+        );
+
+      color: white;
+
+      position: relative;
+
+      overflow: hidden;
+    }
+
+
+    /* =========================
+       NAVBAR
+    ========================== */
+
+    .navbar {
+      max-width: 1180px;
+
+      margin: 0 auto;
+
+      padding: 22px 24px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 29px;
+      font-weight: 800;
+
+      color: #ff9f1c;
+
+      letter-spacing: -1px;
+
+      flex-shrink: 0;
+    }
+
+
+    /* =========================
+       NAV LINKS
+    ========================== */
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+
+      gap: 12px;
+    }
+
+    .nav-link {
+      padding: 10px 14px;
+
+      border-radius: 20px;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      color: #d9d9d9;
+
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+
+      color: white;
+    }
+
+
+    /* =========================
+       CART
+    ========================== */
+
+    .cart-link {
+      display: flex;
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 10px 15px;
+
+      border-radius: 22px;
+
+      background: #ffb12b;
+
+      color: #171717;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      transition: 0.2s;
+    }
+
+    .cart-link:hover {
+      background: #ffc24d;
+
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      width: 22px;
+      height: 22px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: #171717;
+
+      color: #ffb12b;
+
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+
+    /* =========================
+       HERO CONTENT
+    ========================== */
+
+    .hero {
+      max-width: 850px;
+
+      margin: 0 auto;
+
+      padding: 55px 24px 125px;
+
+      text-align: center;
+    }
+
+    .hero-label {
+      display: inline-block;
+
+      margin-bottom: 15px;
+
+      color: #ffad36;
+
+      font-size: 12px;
+      font-weight: 800;
+
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+
+      margin: 0 auto 15px;
+
+      font-size: clamp(38px, 6vw, 62px);
+
+      line-height: 1.05;
+
+      letter-spacing: -2px;
+    }
+
+    .hero-text {
+      max-width: 550px;
+
+      margin: 0 auto;
+
+      color: #bcbcbc;
+
+      font-size: 16px;
+
+      line-height: 1.7;
+    }
+
+
+    /* =========================
+       SEARCH
+    ========================== */
+
+    .search-container {
+      max-width: 600px;
+
+      margin: 32px auto 0;
+
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+
+      padding: 17px 52px 17px 20px;
+
+      border: 1px solid rgba(255, 255, 255, 0.12);
+
+      border-radius: 30px;
+
+      background: rgba(255, 255, 255, 0.08);
+
+      color: white;
+
+      font-size: 15px;
+
+      outline: none;
+
+      backdrop-filter: blur(8px);
+
+      transition: 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: #9e9e9e;
+    }
+
+    .search-input:focus {
+      border-color: #ff9f1c;
+
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .search-icon {
+      position: absolute;
+
+      right: 18px;
+      top: 50%;
+
+      transform: translateY(-50%);
+
+      font-size: 19px;
+
+      pointer-events: none;
+    }
+
+
+    /* =========================
+       MAIN RESTAURANT SECTION
+    ========================== */
+
+    .restaurant-section {
+      max-width: 1180px;
+
+      margin: 0 auto 80px;
+
+      padding: 52px 24px 0;
+
+      position: relative;
+
+      z-index: 5;
+    }
+
+
+    /* =========================
+       SECTION HEADER
+    ========================== */
+
+    .section-heading {
+      margin-bottom: 38px;
+
+      padding: 0 3px;
+    }
+
+    .section-label {
+      margin-bottom: 8px;
+
+      color: #d87917;
+
+      font-size: 11px;
+      font-weight: 800;
+
+      letter-spacing: 1.6px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+
+      font-size: 30px;
+
+      letter-spacing: -0.8px;
+    }
+
+    .section-heading p {
+      margin: 7px 0 0;
+
+      color: #77716a;
+
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       RESTAURANT GRID
+    ========================== */
+
+    .restaurant-grid {
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 24px;
+    }
+
+
+    /* =========================
+       RESTAURANT CARD
+    ========================== */
+
+    .restaurant-card {
+      background: #fffdf9;
+
+      border: 1px solid #eadfce;
+
+      border-radius: 22px;
+
+      overflow: hidden;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 15px 35px rgba(76, 49, 17, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.03);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .restaurant-card:hover {
+      transform: translateY(-7px);
+
+      box-shadow:
+        0 25px 55px rgba(76, 49, 17, 0.16),
+        0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+
+    /* =========================
+       RESTAURANT IMAGE
+    ========================== */
+
+    .restaurant-image-container {
+      height: 230px;
+
+      position: relative;
+
+      overflow: hidden;
+    }
+
+    .restaurant-image {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      transition: transform 0.35s ease;
+    }
+
+    .restaurant-card:hover .restaurant-image {
+      transform: scale(1.04);
+    }
+
+
+    /* dark gradient over bottom image */
+
+    .restaurant-image-container::after {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.6),
+          transparent 55%
+        );
+    }
+
+
+    /* =========================
+       RATING / DELIVERY BADGES
+    ========================== */
+
+    .rating-badge {
+      position: absolute;
+
+      left: 15px;
+      bottom: 14px;
+
+      z-index: 2;
+
+      padding: 7px 10px;
+
+      border-radius: 16px;
+
+      background: rgba(27, 29, 29, 0.9);
+
+      color: white;
+
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .rating-star {
+      color: #ffad2f;
+    }
+
+    .time-badge {
+      position: absolute;
+
+      right: 15px;
+      bottom: 14px;
+
+      z-index: 2;
+
+      padding: 7px 10px;
+
+      border-radius: 16px;
+
+      background: #fff8eb;
+
+      color: #212121;
+
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+
+    /* =========================
+       CARD INFO
+    ========================== */
+
+    .restaurant-info {
+      padding: 19px 20px 21px;
+    }
+
+    .restaurant-top-row {
+      display: flex;
+
+      justify-content: space-between;
+      align-items: flex-start;
+
+      gap: 15px;
+    }
+
+    .restaurant-name {
+      margin: 0;
+
+      font-size: 21px;
+      font-weight: 800;
+
+      letter-spacing: -0.4px;
+    }
+
+    .restaurant-arrow {
+      width: 34px;
+      height: 34px;
+
+      flex-shrink: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: #191b1c;
+
+      color: #ffae2f;
+
+      font-size: 17px;
+
+      transition: 0.2s;
+    }
+
+    .restaurant-card:hover .restaurant-arrow {
+      transform: translateX(3px);
+
+      background: #ff9f1c;
+
+      color: #171717;
+    }
+
+    .restaurant-tagline {
+      margin: 7px 0 0;
+
+      color: #716b64;
+
+      font-size: 14px;
+
+      line-height: 1.5;
+    }
+
+    .restaurant-cuisines {
+      margin-top: 17px;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 7px;
+    }
+
+    .cuisine-tag {
+      padding: 6px 9px;
+
+      border-radius: 12px;
+
+      background: #f7efe3;
+
+      color: #7d6d5d;
+
+      font-size: 11px;
+
+      font-weight: 600;
+    }
+
+
+    /* =========================
+       CARD FOOTER
+    ========================== */
+
+    .restaurant-footer {
+      margin-top: 18px;
+
+      padding-top: 15px;
+
+      border-top: 1px solid #eee7dc;
+
+      display: flex;
+
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 12px;
+    }
+
+    .delivery-label {
+      color: #9a9288;
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.8px;
+    }
+
+    .delivery-fee {
+      margin-top: 4px;
+
+      font-size: 13px;
+
+      font-weight: 700;
+    }
+
+    .restaurant-status {
+      padding: 7px 10px;
+
+      border-radius: 15px;
+
+      background: #e9f7ee;
+
+      color: #258247;
+
+      font-size: 11px;
+
+      font-weight: 700;
+    }
+
+
+    /* =========================
+       BOTTOM MESSAGE
+    ========================== */
+
+    .bottom-message {
+      margin-top: 35px;
+
+      text-align: center;
+
+      color: #8c857c;
+
+      font-size: 12px;
+    }
+
+
+    /* =========================
+       TABLET
+    ========================== */
+
+    @media (max-width: 950px) {
+
+      .restaurant-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================== */
+
+    @media (max-width: 650px) {
+
+      .navbar {
+        padding: 18px 16px;
+      }
+
+      .logo {
+        font-size: 25px;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      .hero {
+        padding:
+          48px 18px
+          105px;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+
+        letter-spacing: -1.4px;
+      }
+
+      .hero-text {
+        font-size: 14px;
+      }
+
+      .restaurant-section {
+        margin-top: 0;
+
+        padding: 36px 14px 0;
+      }
+
+      .restaurant-grid {
+        grid-template-columns: 1fr;
+
+        gap: 19px;
+      }
+
+      .restaurant-image-container {
+        height: 215px;
+      }
+
+      .section-heading h2 {
+        font-size: 26px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =========================================
+       DARK HERO
+  ========================================== -->
+
+  <section class="top-section">
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+      <a href="#" class="logo">
+        FoodMart
+      </a>
+
+
+      <div class="nav-actions">
+
+        <a href="#" class="nav-link">
+          Restaurants
+        </a>
+
+        <a href="#" class="nav-link">
+          Orders
+        </a>
+
+
+        <a href="checkout.html" class="cart-link">
+
+          <span>
+            Cart
+          </span>
+
+          <span class="cart-count js-cart-count">
+            0
+          </span>
+
+        </a>
+
+      </div>
+
+    </nav>
+
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+      <div class="hero-label">
+        WHAT ARE WE EATING?
+      </div>
+
+
+      <h1>
+        Hungry? Good.
+        <br>
+        Let's fix that.
+      </h1>
+
+
+      <p class="hero-text">
+        Three kitchens, dangerously good food,
+        and one difficult decision.
+      </p>
+
+
+      <!-- SEARCH -->
+
+      <div class="search-container">
+
+        <input
+          class="search-input js-restaurant-search"
+          type="text"
+          placeholder="Search pizza, burgers, biryani..."
+        >
+
+        <span class="search-icon">
+          🔍
+        </span>
+
+      </div>
+
+    </div>
+
+
+  </section>
+
+
+
+  <!-- =========================================
+       RESTAURANTS
+  ========================================== -->
+
+  <main class="restaurant-section">
+
+
+    <!-- SECTION HEADING -->
+
+    <div class="section-heading">
+
+      <div class="section-label">
+        TONIGHT'S LINEUP
+      </div>
+
+      <h2>
+        Three kitchens. One difficult decision.
+      </h2>
+
+      <p>
+        Choose wisely. Your stomach is counting on you.
+      </p>
+
+    </div>
+
+
+
+    <!--
+      Later JavaScript can generate
+      these cards inside this container.
+    -->
+
+    <section class="restaurant-grid js-restaurant-grid">
+      
+    </section>
+
+
+
+    <div class="bottom-message">
+      FoodMart · Pick a kitchen. We'll handle the cravings.
+    </div>
+
+
+  </main>
+
+
+
+  <!--
+    Keep your JavaScript file.
+
+    Later this JS can:
+    - render restaurants
+    - search restaurants
+    - detect restaurant clicks
+    - use restaurantId
+    - update cart count
+  -->
+
+
+<script type="module" src="scripts.js/resturant.js"></script>
+</body>
+</html>
+

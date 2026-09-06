@@ -1,37 +1,40 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>FoodMart | Choose a Restaurant</title>
+  <title>FoodMart | Restaurant</title>
 
   <style>
-
-    /* =========================
-       GENERAL
-    ========================== */
-
     * {
       box-sizing: border-box;
     }
 
+    :root {
+      --ink: #17191a;
+      --cream: #f6efe4;
+      --card: #fffdf9;
+      --line: #eadfce;
+      --orange: #ff9f1c;
+      --orange-light: #ffb12b;
+      --muted: #77716a;
+      --green: #258247;
+    }
+
     body {
       margin: 0;
-
       font-family: Arial, Helvetica, sans-serif;
+      color: #1d1d1d;
 
       background:
         radial-gradient(
           circle at 50% 0%,
           #fff1d7 0%,
-          #f7ead5 32%,
-          #f5efe6 65%,
+          #f7ead5 30%,
+          #f5efe6 62%,
           #f4f1eb 100%
         );
-
-      color: #1c1c1c;
     }
 
     a {
@@ -39,23 +42,24 @@
       text-decoration: none;
     }
 
+    button,
+    input {
+      font: inherit;
+    }
 
-    /* =========================
-       HERO / HEADER
-    ========================== */
+    /* ========================================
+       TOP BAR
+    ======================================== */
 
-    .top-section {
-      min-height: 430px;
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
 
       background:
         radial-gradient(
-          circle at 75% 40%,
-          rgba(255, 145, 30, 0.25),
-          transparent 30%
-        ),
-        radial-gradient(
-          circle at 15% 75%,
-          rgba(255, 177, 71, 0.12),
+          circle at 82% 10%,
+          rgba(255, 159, 28, 0.16),
           transparent 30%
         ),
         linear-gradient(
@@ -65,103 +69,67 @@
           #202122
         );
 
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
       color: white;
-
-      position: relative;
-
-      overflow: hidden;
     }
 
-
-    /* =========================
-       NAVBAR
-    ========================== */
-
-    .navbar {
+    .nav {
       max-width: 1180px;
-
       margin: 0 auto;
-
-      padding: 22px 24px;
+      padding: 16px 24px;
 
       display: flex;
-      justify-content: space-between;
       align-items: center;
-
-      gap: 25px;
+      gap: 18px;
     }
 
     .logo {
-      font-size: 29px;
-      font-weight: 800;
-
-      color: #ff9f1c;
-
-      letter-spacing: -1px;
-
       flex-shrink: 0;
+
+      color: var(--orange);
+
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
     }
 
+    .back-link {
+      padding: 9px 12px;
 
-    /* =========================
-       NAV LINKS
-    ========================== */
+      border-radius: 18px;
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
+      color: #d7d7d7;
 
-      gap: 12px;
-    }
-
-    .nav-link {
-      padding: 10px 14px;
-
-      border-radius: 20px;
-
-      font-size: 14px;
-      font-weight: 600;
-
-      color: #d9d9d9;
-
-      transition: 0.2s;
-    }
-
-    .nav-link:hover {
-      background: rgba(255, 255, 255, 0.08);
-
-      color: white;
-    }
-
-
-    /* =========================
-       CART
-    ========================== */
-
-    .cart-link {
-      display: flex;
-      align-items: center;
-
-      gap: 8px;
-
-      padding: 10px 15px;
-
-      border-radius: 22px;
-
-      background: #ffb12b;
-
-      color: #171717;
-
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
 
       transition: 0.2s;
     }
 
-    .cart-link:hover {
-      background: #ffc24d;
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+    }
 
-      transform: translateY(-1px);
+    .nav-spacer {
+      flex: 1;
+    }
+
+    .cart-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 10px 14px;
+
+      border-radius: 22px;
+
+      background: var(--orange-light);
+      color: #171717;
+
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .cart-count {
@@ -175,153 +143,155 @@
       border-radius: 50%;
 
       background: #171717;
-
-      color: #ffb12b;
+      color: var(--orange-light);
 
       font-size: 11px;
-      font-weight: bold;
-    }
-
-
-    /* =========================
-       HERO CONTENT
-    ========================== */
-
-    .hero {
-      max-width: 850px;
-
-      margin: 0 auto;
-
-      padding: 55px 24px 125px;
-
-      text-align: center;
-    }
-
-    .hero-label {
-      display: inline-block;
-
-      margin-bottom: 15px;
-
-      color: #ffad36;
-
-      font-size: 12px;
       font-weight: 800;
-
-      letter-spacing: 2px;
     }
 
-    .hero h1 {
-      max-width: 720px;
+    /* ========================================
+       GENERIC RESTAURANT HERO
+    ======================================== */
 
-      margin: 0 auto 15px;
-
-      font-size: clamp(38px, 6vw, 62px);
-
-      line-height: 1.05;
-
-      letter-spacing: -2px;
+    .restaurant-hero {
+      max-width: 1180px;
+      margin: 34px auto 0;
+      padding: 0 24px;
     }
 
-    .hero-text {
-      max-width: 550px;
-
-      margin: 0 auto;
-
-      color: #bcbcbc;
-
-      font-size: 16px;
-
-      line-height: 1.7;
-    }
-
-
-    /* =========================
-       SEARCH
-    ========================== */
-
-    .search-container {
-      max-width: 600px;
-
-      margin: 32px auto 0;
-
+    .hero-card {
       position: relative;
-    }
 
-    .search-input {
-      width: 100%;
+      min-height: 350px;
 
-      padding: 17px 52px 17px 20px;
-
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
 
       border-radius: 30px;
 
-      background: rgba(255, 255, 255, 0.08);
+      background:
+        linear-gradient(
+          to right,
+          rgba(10, 11, 12, 0.92) 0%,
+          rgba(10, 11, 12, 0.76) 48%,
+          rgba(10, 11, 12, 0.32) 100%
+        ),
+        linear-gradient(
+          135deg,
+          #414141,
+          #7a7a7a
+        );
+
+      box-shadow:
+        0 26px 60px rgba(70, 46, 17, 0.18),
+        0 3px 10px rgba(0, 0, 0, 0.05);
 
       color: white;
+    }
+
+    .hero-placeholder-note {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+
+      padding: 7px 10px;
+
+      border-radius: 14px;
+
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+
+      color: #cfcfcf;
+
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .hero-content {
+      max-width: 620px;
+      padding: 48px;
+    }
+
+    .restaurant-label {
+      margin-bottom: 12px;
+
+      color: var(--orange-light);
+
+      font-size: 11px;
+      font-weight: 800;
+
+      letter-spacing: 1.8px;
+    }
+
+    .hero-title {
+      margin: 0;
+
+      font-size: clamp(42px, 7vw, 68px);
+
+      line-height: 0.95;
+
+      letter-spacing: -2.5px;
+    }
+
+    .hero-description {
+      max-width: 520px;
+
+      margin: 17px 0 0;
+
+      color: #d0d0d0;
 
       font-size: 15px;
-
-      outline: none;
-
-      backdrop-filter: blur(8px);
-
-      transition: 0.2s;
+      line-height: 1.65;
     }
 
-    .search-input::placeholder {
-      color: #9e9e9e;
+    .hero-meta {
+      margin-top: 26px;
+
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
     }
 
-    .search-input:focus {
-      border-color: #ff9f1c;
+    .meta-pill {
+      padding: 8px 11px;
 
-      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+
+      border-radius: 18px;
+
+      background: rgba(255, 255, 255, 0.08);
+
+      color: #f4f4f4;
+
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .search-icon {
-      position: absolute;
-
-      right: 18px;
-      top: 50%;
-
-      transform: translateY(-50%);
-
-      font-size: 19px;
-
-      pointer-events: none;
+    .meta-pill.rating {
+      color: #ffd17b;
     }
 
+    /* ========================================
+       MENU AREA
+    ======================================== */
 
-    /* =========================
-       MAIN RESTAURANT SECTION
-    ========================== */
-
-    .restaurant-section {
+    .menu-main {
       max-width: 1180px;
-
-      margin: 0 auto 80px;
-
-      padding: 52px 24px 0;
-
-      position: relative;
-
-      z-index: 5;
+      margin: 0 auto;
+      padding: 38px 24px 90px;
     }
 
+    .menu-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
 
-    /* =========================
-       SECTION HEADER
-    ========================== */
-
-    .section-heading {
-      margin-bottom: 38px;
-
-      padding: 0 3px;
+      margin-bottom: 24px;
     }
 
-    .section-label {
-      margin-bottom: 8px;
+    .menu-heading-label {
+      margin-bottom: 7px;
 
       color: #d87917;
 
@@ -331,549 +301,880 @@
       letter-spacing: 1.6px;
     }
 
-    .section-heading h2 {
+    .menu-heading h2 {
       margin: 0;
 
-      font-size: 30px;
-
+      font-size: 31px;
       letter-spacing: -0.8px;
     }
 
-    .section-heading p {
-      margin: 7px 0 0;
+    .menu-heading p {
+      margin: 8px 0 0;
 
-      color: #77716a;
+      color: var(--muted);
 
       font-size: 14px;
     }
 
-
-    /* =========================
-       RESTAURANT GRID
-    ========================== */
-
-    .restaurant-grid {
-      display: grid;
-
-      grid-template-columns: repeat(3, 1fr);
-
-      gap: 24px;
+    .menu-search {
+      width: min(320px, 100%);
     }
 
+    .menu-search input {
+      width: 100%;
 
-    /* =========================
-       RESTAURANT CARD
-    ========================== */
+      padding: 12px 15px;
 
-    .restaurant-card {
-      background: #fffdf9;
-
-      border: 1px solid #eadfce;
+      border: 1px solid #dfd1bf;
 
       border-radius: 22px;
 
-      overflow: hidden;
+      background: rgba(255, 253, 249, 0.9);
+
+      color: #242424;
+
+      outline: none;
+    }
+
+    .menu-search input:focus {
+      border-color: var(--orange);
+
+      box-shadow:
+        0 0 0 3px rgba(255, 159, 28, 0.11);
+    }
+
+    /* ========================================
+       CATEGORY TABS
+    ======================================== */
+
+    .category-strip {
+      display: flex;
+      gap: 9px;
+
+      overflow-x: auto;
+
+      padding: 2px 0 20px;
+
+      scrollbar-width: none;
+    }
+
+    .category-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-button {
+      flex-shrink: 0;
+
+      padding: 10px 15px;
+
+      border: 1px solid #decfbc;
+
+      border-radius: 20px;
+
+      background: #fffaf3;
+
+      color: #61584f;
 
       cursor: pointer;
 
-      box-shadow:
-        0 15px 35px rgba(76, 49, 17, 0.08),
-        0 2px 8px rgba(0, 0, 0, 0.03);
+      font-size: 13px;
+      font-weight: 700;
 
-      transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+      transition: 0.2s;
     }
 
-    .restaurant-card:hover {
-      transform: translateY(-7px);
+    .category-button:hover,
+    .category-button.active {
+      border-color: #1b1d1e;
 
-      box-shadow:
-        0 25px 55px rgba(76, 49, 17, 0.16),
-        0 5px 15px rgba(0, 0, 0, 0.05);
-    }
-
-
-    /* =========================
-       RESTAURANT IMAGE
-    ========================== */
-
-    .restaurant-image-container {
-      height: 230px;
-
-      position: relative;
-
-      overflow: hidden;
-    }
-
-    .restaurant-image {
-      width: 100%;
-      height: 100%;
-
-      object-fit: cover;
-
-      display: block;
-
-      transition: transform 0.35s ease;
-    }
-
-    .restaurant-card:hover .restaurant-image {
-      transform: scale(1.04);
-    }
-
-
-    /* dark gradient over bottom image */
-
-    .restaurant-image-container::after {
-      content: "";
-
-      position: absolute;
-
-      inset: 0;
-
-      background:
-        linear-gradient(
-          to top,
-          rgba(0, 0, 0, 0.6),
-          transparent 55%
-        );
-    }
-
-
-    /* =========================
-       RATING / DELIVERY BADGES
-    ========================== */
-
-    .rating-badge {
-      position: absolute;
-
-      left: 15px;
-      bottom: 14px;
-
-      z-index: 2;
-
-      padding: 7px 10px;
-
-      border-radius: 16px;
-
-      background: rgba(27, 29, 29, 0.9);
+      background: #1b1d1e;
 
       color: white;
-
-      font-size: 12px;
-      font-weight: 700;
     }
 
-    .rating-star {
-      color: #ffad2f;
-    }
+    /* ========================================
+       MENU GRID
+    ======================================== */
 
-    .time-badge {
-      position: absolute;
-
-      right: 15px;
-      bottom: 14px;
-
-      z-index: 2;
-
-      padding: 7px 10px;
-
-      border-radius: 16px;
-
-      background: #fff8eb;
-
-      color: #212121;
-
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-
-    /* =========================
-       CARD INFO
-    ========================== */
-
-    .restaurant-info {
-      padding: 19px 20px 21px;
-    }
-
-    .restaurant-top-row {
-      display: flex;
-
-      justify-content: space-between;
-      align-items: flex-start;
-
-      gap: 15px;
-    }
-
-    .restaurant-name {
-      margin: 0;
+    .menu-section-title {
+      margin: 20px 0 16px;
 
       font-size: 21px;
       font-weight: 800;
-
       letter-spacing: -0.4px;
     }
 
-    .restaurant-arrow {
-      width: 34px;
-      height: 34px;
+    .menu-grid {
+      display: grid;
 
-      flex-shrink: 0;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 18px;
+    }
+
+    .menu-item {
+      display: grid;
+
+      grid-template-columns:
+        minmax(0, 1fr) 155px;
+
+      gap: 18px;
+
+      min-height: 178px;
+
+      padding: 18px;
+
+      border: 1px solid var(--line);
+
+      border-radius: 20px;
+
+      background: var(--card);
+
+      box-shadow:
+        0 12px 30px rgba(76, 49, 17, 0.06),
+        0 2px 7px rgba(0, 0, 0, 0.025);
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 18px 42px rgba(76, 49, 17, 0.11),
+        0 3px 10px rgba(0, 0, 0, 0.035);
+    }
+
+    .menu-item-content {
+      min-width: 0;
+
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-type {
+      width: 16px;
+      height: 16px;
+
+      margin-bottom: 8px;
+
+      border: 1.5px solid #2a8a48;
+      border-radius: 3px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .food-type::after {
+      content: "";
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #2a8a48;
+    }
+
+    .food-type.nonveg {
+      border-color: #b94d37;
+    }
+
+    .food-type.nonveg::after {
+      background: #b94d37;
+    }
+
+    .menu-item-name {
+      margin: 0;
+
+      font-size: 18px;
+      font-weight: 800;
+
+      letter-spacing: -0.3px;
+    }
+
+    .menu-item-price {
+      margin-top: 7px;
+
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .menu-item-description {
+      margin: 9px 0 15px;
+
+      color: #746d65;
+
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .item-badge {
+      align-self: flex-start;
+
+      padding: 5px 8px;
+
+      border-radius: 10px;
+
+      background: #fff0d7;
+      color: #c36e13;
+
+      font-size: 10px;
+      font-weight: 800;
+
+      letter-spacing: 0.4px;
+    }
+
+    .menu-item-image-wrap {
+      position: relative;
+
+      width: 155px;
+      height: 145px;
+
+      overflow: hidden;
+
+      border-radius: 16px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #e5dccf,
+          #f3ece2
+        );
+
+      align-self: center;
+    }
+
+    .menu-image-placeholder {
+      width: 100%;
+      height: 100%;
 
       display: flex;
       align-items: center;
       justify-content: center;
 
-      border-radius: 50%;
-
-      background: #191b1c;
-
-      color: #ffae2f;
-
-      font-size: 17px;
-
-      transition: 0.2s;
-    }
-
-    .restaurant-card:hover .restaurant-arrow {
-      transform: translateX(3px);
-
-      background: #ff9f1c;
-
-      color: #171717;
-    }
-
-    .restaurant-tagline {
-      margin: 7px 0 0;
-
-      color: #716b64;
-
-      font-size: 14px;
-
-      line-height: 1.5;
-    }
-
-    .restaurant-cuisines {
-      margin-top: 17px;
-
-      display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 7px;
-    }
-
-    .cuisine-tag {
-      padding: 6px 9px;
-
-      border-radius: 12px;
-
-      background: #f7efe3;
-
-      color: #7d6d5d;
+      color: #9d9184;
 
       font-size: 11px;
-
-      font-weight: 600;
-    }
-
-
-    /* =========================
-       CARD FOOTER
-    ========================== */
-
-    .restaurant-footer {
-      margin-top: 18px;
-
-      padding-top: 15px;
-
-      border-top: 1px solid #eee7dc;
-
-      display: flex;
-
-      justify-content: space-between;
-      align-items: center;
-
-      gap: 12px;
-    }
-
-    .delivery-label {
-      color: #9a9288;
-
-      font-size: 11px;
-
-      font-weight: 700;
+      font-weight: 800;
 
       letter-spacing: 0.8px;
     }
 
-    .delivery-fee {
-      margin-top: 4px;
+    .add-button {
+      position: absolute;
 
-      font-size: 13px;
+      left: 50%;
+      bottom: 9px;
 
-      font-weight: 700;
-    }
+      transform: translateX(-50%);
 
-    .restaurant-status {
-      padding: 7px 10px;
+      width: 104px;
+
+      padding: 9px 10px;
+
+      border: 1px solid #d88a24;
 
       border-radius: 15px;
 
-      background: #e9f7ee;
+      background: #fffdf9;
 
-      color: #258247;
+      color: #d16f0c;
 
-      font-size: 11px;
+      cursor: pointer;
 
+      font-size: 12px;
+      font-weight: 800;
+
+      box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .add-button:hover {
+      background: var(--orange-light);
+
+      border-color: var(--orange-light);
+
+      color: #171717;
+    }
+
+    /* ========================================
+       OPTIONAL FLOATING CART
+    ======================================== */
+
+    .floating-cart {
+      position: fixed;
+
+      left: 50%;
+      bottom: 22px;
+
+      z-index: 30;
+
+      transform: translateX(-50%);
+
+      width: min(
+        540px,
+        calc(100% - 28px)
+      );
+
+      display: flex;
+
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 18px;
+
+      padding: 14px 16px 14px 18px;
+
+      border-radius: 22px;
+
+      background: #191b1c;
+
+      color: white;
+
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25),
+        0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .floating-cart-text {
+      font-size: 13px;
       font-weight: 700;
     }
 
-
-    /* =========================
-       BOTTOM MESSAGE
-    ========================== */
-
-    .bottom-message {
-      margin-top: 35px;
-
-      text-align: center;
-
-      color: #8c857c;
-
-      font-size: 12px;
+    .floating-cart-text span {
+      color: var(--orange-light);
     }
 
+    .view-cart-button {
+      padding: 10px 15px;
 
-    /* =========================
-       TABLET
-    ========================== */
+      border: none;
 
-    @media (max-width: 950px) {
+      border-radius: 16px;
 
-      .restaurant-grid {
-        grid-template-columns: repeat(2, 1fr);
+      background: var(--orange-light);
+
+      color: #171717;
+
+      font-weight: 800;
+
+      cursor: pointer;
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+
+    @media (max-width: 850px) {
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .menu-search {
+        width: 100%;
       }
 
     }
 
+    @media (max-width: 600px) {
 
-    /* =========================
-       MOBILE
-    ========================== */
-
-    @media (max-width: 650px) {
-
-      .navbar {
-        padding: 18px 16px;
+      .nav {
+        padding: 14px 15px;
       }
 
-      .logo {
-        font-size: 25px;
-      }
-
-      .nav-link {
+      .back-link {
         display: none;
       }
 
-      .hero {
+      .logo {
+        font-size: 24px;
+      }
+
+      .restaurant-hero {
+        margin-top: 18px;
+
+        padding: 0 14px;
+      }
+
+      .hero-card {
+        min-height: 390px;
+
+        border-radius: 22px;
+
+        background:
+          linear-gradient(
+            to top,
+            rgba(10, 11, 12, 0.96) 0%,
+            rgba(10, 11, 12, 0.72) 65%,
+            rgba(10, 11, 12, 0.38) 100%
+          ),
+          linear-gradient(
+            135deg,
+            #414141,
+            #7a7a7a
+          );
+      }
+
+      .hero-placeholder-note {
+        display: none;
+      }
+
+      .hero-content {
+        position: absolute;
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        padding: 27px 24px;
+      }
+
+      .hero-title {
+        font-size: 43px;
+      }
+
+      .menu-main {
         padding:
-          48px 18px
-          105px;
+          30px 14px
+          90px;
       }
 
-      .hero h1 {
-        font-size: 39px;
-
-        letter-spacing: -1.4px;
+      .menu-heading h2 {
+        font-size: 27px;
       }
 
-      .hero-text {
-        font-size: 14px;
+      .menu-item {
+        grid-template-columns:
+          minmax(0, 1fr) 120px;
+
+        gap: 13px;
+
+        min-height: 155px;
+
+        padding: 14px;
       }
 
-      .restaurant-section {
-        margin-top: 0;
-
-        padding: 36px 14px 0;
+      .menu-item-image-wrap {
+        width: 120px;
+        height: 125px;
       }
 
-      .restaurant-grid {
+      .menu-item-name {
+        font-size: 16px;
+      }
+
+      .menu-item-description {
+        font-size: 12px;
+      }
+
+      .add-button {
+        width: 88px;
+        padding: 8px;
+      }
+
+    }
+
+    @media (max-width: 430px) {
+
+      .menu-item {
         grid-template-columns: 1fr;
-
-        gap: 19px;
       }
 
-      .restaurant-image-container {
-        height: 215px;
-      }
+      .menu-item-image-wrap {
+        width: 100%;
+        height: 190px;
 
-      .section-heading h2 {
-        font-size: 26px;
+        order: -1;
       }
 
     }
 
   </style>
-
 </head>
-
 
 <body>
 
+  <!-- ========================================
+       HEADER
+  ========================================= -->
 
-  <!-- =========================================
-       DARK HERO
-  ========================================== -->
+  <header class="top-bar">
 
-  <section class="top-section">
+    <nav class="nav">
 
-
-    <!-- NAVBAR -->
-
-    <nav class="navbar">
-
-      <a href="#" class="logo">
+      <a href="foodOrderingSys.html" class="logo">
         FoodMart
       </a>
 
+      <a href="foodOrderingSys.html" class="back-link">
+        ← Restaurants
+      </a>
 
-      <div class="nav-actions">
+      <div class="nav-spacer"></div>
 
-        <a href="#" class="nav-link">
-          Restaurants
-        </a>
+      <a href="checkout.html" class="cart-link">
+        Cart
 
-        <a href="#" class="nav-link">
-          Orders
-        </a>
-
-
-        <a href="checkout.html" class="cart-link">
-
-          <span>
-            Cart
-          </span>
-
-          <span class="cart-count js-cart-count">
-            0
-          </span>
-
-        </a>
-
-      </div>
+        <span class="cart-count js-cart-count">
+          0
+        </span>
+      </a>
 
     </nav>
 
+  </header>
 
 
-    <!-- HERO -->
+  <!-- ========================================
+       GENERIC RESTAURANT HERO
 
-    <div class="hero">
+       JS REPLACES ALL OF THIS DATA
+  ========================================= -->
 
-      <div class="hero-label">
-        WHAT ARE WE EATING?
+  <section class="restaurant-hero">
+
+    <div class="hero-card js-restaurant-hero">
+
+      <div class="hero-placeholder-note">
+        RESTAURANT IMAGE
       </div>
 
+      <div class="hero-content">
 
-      <h1>
-        Hungry? Good.
-        <br>
-        Let's fix that.
-      </h1>
+        <div class="restaurant-label js-restaurant-label">
+          CUISINE · CATEGORY
+        </div>
 
+        <h1 class="hero-title js-restaurant-name">
+          RESTAURANT NAME
+        </h1>
 
-      <p class="hero-text">
-        Three kitchens, dangerously good food,
-        and one difficult decision.
-      </p>
+        <p class="hero-description js-restaurant-description">
+          Restaurant description goes here.
+          Your JavaScript will replace this text
+          with the selected restaurant's description.
+        </p>
 
+        <div class="hero-meta">
 
-      <!-- SEARCH -->
+          <div class="meta-pill rating js-restaurant-rating">
+            ★ 0.0
+          </div>
 
-      <div class="search-container">
+          <div class="meta-pill js-delivery-time">
+            -- min
+          </div>
 
-        <input
-          class="search-input js-restaurant-search"
-          type="text"
-          placeholder="Search pizza, burgers, biryani..."
-        >
+          <div class="meta-pill js-delivery-fee">
+            ₹-- delivery
+          </div>
 
-        <span class="search-icon">
-          🔍
-        </span>
+          <div class="meta-pill js-restaurant-status">
+            Status
+          </div>
+
+        </div>
 
       </div>
 
     </div>
-
 
   </section>
 
 
+  <!-- ========================================
+       MENU
+  ========================================= -->
 
-  <!-- =========================================
-       RESTAURANTS
-  ========================================== -->
+  <main class="menu-main">
 
-  <main class="restaurant-section">
+    <div class="menu-toolbar">
 
+      <div class="menu-heading">
 
-    <!-- SECTION HEADING -->
+        <div class="menu-heading-label js-menu-label">
+          RESTAURANT MENU
+        </div>
 
-    <div class="section-heading">
+        <h2>
+          What are you having?
+        </h2>
 
-      <div class="section-label">
-        TONIGHT'S LINEUP
+        <p>
+          Browse the menu and add whatever looks good.
+        </p>
+
       </div>
 
-      <h2>
-        Three kitchens. One difficult decision.
-      </h2>
+      <div class="menu-search">
 
-      <p>
-        Choose wisely. Your stomach is counting on you.
-      </p>
+        <input
+          type="text"
+          class="js-menu-search"
+          placeholder="Search this menu..."
+        >
+
+      </div>
 
     </div>
 
 
+    <!-- ======================================
+         CATEGORY PLACEHOLDERS
+    ======================================= -->
 
-    <!--
-      Later JavaScript can generate
-      these cards inside this container.
-    -->
+    <div class="category-strip js-category-container">
 
-    <section class="restaurant-grid js-restaurant-grid">
-      
+      <button class="category-button active">
+        Category 1
+      </button>
+
+      <button class="category-button">
+        Category 2
+      </button>
+
+      <button class="category-button">
+        Category 3
+      </button>
+
+      <button class="category-button">
+        Category 4
+      </button>
+
+    </div>
+
+
+    <div class="menu-section-title js-menu-section-title">
+      Menu Section
+    </div>
+
+
+    <!-- ======================================
+         GENERIC MENU ITEM PLACEHOLDERS
+    ======================================= -->
+
+    <section class="menu-grid js-menu-grid">
+
+
+      <article
+        class="menu-item js-menu-item"
+        data-food-id="placeholder-1"
+      >
+
+        <div class="menu-item-content">
+
+          <div class="food-type"></div>
+
+          <h3 class="menu-item-name">
+            MENU ITEM NAME
+          </h3>
+
+          <div class="menu-item-price">
+            ₹000
+          </div>
+
+          <p class="menu-item-description">
+            Menu item description goes here.
+            Your JavaScript can replace this
+            with the real food description.
+          </p>
+
+          <div class="item-badge">
+            BADGE
+          </div>
+
+        </div>
+
+        <div class="menu-item-image-wrap">
+
+          <div class="menu-image-placeholder">
+            FOOD IMAGE
+          </div>
+
+          <button class="add-button js-add-button">
+            ADD
+          </button>
+
+        </div>
+
+      </article>
+
+
+      <article
+        class="menu-item js-menu-item"
+        data-food-id="placeholder-2"
+      >
+
+        <div class="menu-item-content">
+
+          <div class="food-type nonveg"></div>
+
+          <h3 class="menu-item-name">
+            MENU ITEM NAME
+          </h3>
+
+          <div class="menu-item-price">
+            ₹000
+          </div>
+
+          <p class="menu-item-description">
+            Another sample menu-item shell
+            showing where the generated
+            food information will go.
+          </p>
+
+        </div>
+
+        <div class="menu-item-image-wrap">
+
+          <div class="menu-image-placeholder">
+            FOOD IMAGE
+          </div>
+
+          <button class="add-button js-add-button">
+            ADD
+          </button>
+
+        </div>
+
+      </article>
+
+
+      <article
+        class="menu-item js-menu-item"
+        data-food-id="placeholder-3"
+      >
+
+        <div class="menu-item-content">
+
+          <div class="food-type"></div>
+
+          <h3 class="menu-item-name">
+            MENU ITEM NAME
+          </h3>
+
+          <div class="menu-item-price">
+            ₹000
+          </div>
+
+          <p class="menu-item-description">
+            This card is only here so you can
+            clearly see the reusable layout.
+          </p>
+
+        </div>
+
+        <div class="menu-item-image-wrap">
+
+          <div class="menu-image-placeholder">
+            FOOD IMAGE
+          </div>
+
+          <button class="add-button js-add-button">
+            ADD
+          </button>
+
+        </div>
+
+      </article>
+
+
+      <article
+        class="menu-item js-menu-item"
+        data-food-id="placeholder-4"
+      >
+
+        <div class="menu-item-content">
+
+          <div class="food-type"></div>
+
+          <h3 class="menu-item-name">
+            MENU ITEM NAME
+          </h3>
+
+          <div class="menu-item-price">
+            ₹000
+          </div>
+
+          <p class="menu-item-description">
+            Your renderer can generate as many
+            of these cards as the restaurant needs.
+          </p>
+
+        </div>
+
+        <div class="menu-item-image-wrap">
+
+          <div class="menu-image-placeholder">
+            FOOD IMAGE
+          </div>
+
+          <button class="add-button js-add-button">
+            ADD
+          </button>
+
+        </div>
+
+      </article>
+
+
     </section>
-
-
-
-    <div class="bottom-message">
-      FoodMart · Pick a kitchen. We'll handle the cravings.
-    </div>
-
 
   </main>
 
 
+  <!-- ========================================
+       OPTIONAL FLOATING CART
+  ========================================= -->
+
+  <div class="floating-cart js-floating-cart">
+
+    <div class="floating-cart-text">
+
+      <span class="js-floating-cart-count">
+        0 items
+      </span>
+
+      added to cart
+
+    </div>
+
+    <a href="checkout.html">
+
+      <button class="view-cart-button">
+        View Cart →
+      </button>
+
+    </a>
+
+  </div>
+
 
   <!--
-    Keep your JavaScript file.
+    Your JS would later:
+    1. Read restaurant ID from URL.
+    2. Find restaurant data.
+    3. Replace hero placeholders.
+    4. Generate categories.
+    5. Generate menu cards.
+    6. Connect ADD buttons to cart.
 
-    Later this JS can:
-    - render restaurants
-    - search restaurants
-    - detect restaurant clicks
-    - use restaurantId
-    - update cart count
+    Example:
+    restaurant.html?id=firecrust
+    restaurant.html?id=stacked
+    restaurant.html?id=bombay-bowl
   -->
-
-
-<script type="module"src="scripts.js/food-data-order/foodOrdering.js"></script>
 
 </body>
 </html>
-

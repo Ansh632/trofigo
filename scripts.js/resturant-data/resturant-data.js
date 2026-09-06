@@ -44,3 +44,21 @@ export const restaurants = [
     isOpen: true
   }
 ];
+
+/*
+export let restaurants = [];
+
+export function fetchRestaurantData() {
+  const promise = fetch('http://localhost:3000/api/restaurants');
+
+  return promise
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      restaurants = data;
+      return restaurants;
+    });
+}
+
+*/
