@@ -2,7 +2,7 @@ export const restaurants = [
   {
     id: 'restaurant-1',
     name: 'FIRECRUST',
-    image: 'images/restaurants/firecrust.jpg',
+    image: 'assets/restaurants/firecrust.png',
     description: 'Wood-fired pizza, pasta & dangerously good garlic bread.',
     cuisines: ['Pizza', 'Italian', 'Pasta'],
     rating: {
@@ -17,7 +17,7 @@ export const restaurants = [
   {
     id: 'restaurant-2',
     name: 'STACKED.',
-    image: 'images/restaurants/stacked.jpg',
+    image: 'assets/restaurants/stacked.png',
     description: 'Smash burgers, loaded fries and shakes worth ruining dinner for.',
     cuisines: ['Burgers', 'American', 'Fast Food'],
     rating: {
@@ -32,7 +32,7 @@ export const restaurants = [
   {
     id: 'restaurant-3',
     name: 'BOMBAY BOWL',
-    image: 'images/restaurants/bombay-bowl.jpg',
+    image: 'assets/restaurants/bombay-bowl.png',
     description: 'Biryani, curries and proper Indian comfort food.',
     cuisines: ['Biryani', 'North Indian', 'Curry'],
     rating: {
@@ -44,6 +44,8 @@ export const restaurants = [
     isOpen: true
   }
 ];
+
+
 
 /*
 export let restaurants = [];

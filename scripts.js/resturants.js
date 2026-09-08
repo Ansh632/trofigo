@@ -1,4 +1,4 @@
-import { restaurants } from "./resturant-data/resturant-data.js";
+import { restaurants } from "./restaurant-folder/restaurant-data.js";
 
 function renderRestaurants() {
   let restaurantHtml = "";
