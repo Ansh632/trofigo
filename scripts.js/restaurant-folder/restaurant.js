@@ -138,7 +138,7 @@ function renderedCategoryItems(category, restaurantFoodItems) {
     foodItem => foodItem.category === category
   );
 
-  renderMenu(categoryFoodItems);
+  renderMenu();
 }
 
 
