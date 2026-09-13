@@ -64,3 +64,21 @@ export function fetchRestaurantData() {
 }
 
 */
+
+let foodItems = [];
+
+export function fetchFoodData() {
+  const promise = fetch('http://localhost:3000/api/foods')
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      foodItems = data;
+      //console.log(foodItems)
+      return foodItems; 
+      // this return is going to resolve as its value thus whoever
+      //  call this func and tho .then(data) would have this value
+     });
+
+return promise;
+}

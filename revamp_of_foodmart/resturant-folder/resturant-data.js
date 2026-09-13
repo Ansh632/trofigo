@@ -1,4 +1,4 @@
-export let foodItems = [];
+let foodItems = [];
 
 /*
 export function loadFoodItemsGrid(callback) {
@@ -16,15 +16,3 @@ export function loadFoodItemsGrid(callback) {
 
 //started using fetch now
 
-export function fetchFoodData() {
-  const promise = fetch('http://localhost:3000/api/foods');
-
-  return promise
-    .then((response) => {
-      return response.json();
-    })
-    .then((data) => {
-      foodItems = data;
-      return foodItems;
-    });
-}
