@@ -19,8 +19,46 @@ fetchFoodData().then((foodItems) => {
 
   renderCategories(restaurantFoodItems);
   renderMenu(restaurantFoodItems);
+  handleMenuSearch(restaurantFoodItems);
+
 });
 
+
+function handleMenuSearch(restaurantFoodItems) {
+  const searchBar = document.querySelector('.js-menu-search');
+
+  searchBar.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      const searchItem = searchBar.value.trim().toLowerCase();
+
+      if (searchItem === '') {
+        renderMenu(restaurantFoodItems);
+        return;
+      }
+
+      const filteredFoodItems = restaurantFoodItems.filter((foodItem) => {
+         return foodItem.name.toLowerCase().includes(searchItem); 
+      });
+       /*
+        return foodItem.name.toLowerCase() === searchItem;
+        "margherita pizza" === "pizza"
+        → are they exactly the same whole string?
+        → false
+
+         foodItem.name.toLowerCase().includes(searchItem); 
+            LEFT SIDE:
+          the full food name
+          "margherita pizza"
+
+          RIGHT SIDE:
+          what user typed
+          "pizza"
+        */
+
+      renderMenu(filteredFoodItems);
+    }
+  });
+}
 
 function renderRestaurantHero() {
   let cuisineHtml = "";
@@ -138,7 +176,7 @@ function renderedCategoryItems(category, restaurantFoodItems) {
     foodItem => foodItem.category === category
   );
 
-  renderMenu();
+  renderMenu(categoryFoodItems);
 }
 
 

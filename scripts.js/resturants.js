@@ -1,9 +1,42 @@
 import { restaurants } from "./restaurant-folder/restaurant-data.js";
 
-function renderRestaurants() {
+renderRestaurants(restaurants)
+
+handleRestaurantSearch();
+
+function handleRestaurantSearch() {
+  const searchBar = document.querySelector('.js-restaurant-search');
+
+  searchBar.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      const searchItem = searchBar.value.trim().toLowerCase();
+
+      if (searchItem === '') {
+        renderRestaurants(restaurants);
+        return;
+      }
+
+      const filteredRestaurants = restaurants.filter((restaurant) => {
+        const matchingCuisine = restaurant.cuisines.find((cuisine) => {
+          return cuisine.toLowerCase() === searchItem;
+        });
+
+        return (
+          restaurant.name.toLowerCase() === searchItem ||
+          matchingCuisine
+        );
+      });
+
+      renderRestaurants(filteredRestaurants);
+    }
+  });
+}
+
+
+function renderRestaurants(restaurantList) {
   let restaurantHtml = "";
 
-  restaurants.forEach((restaurant) => {
+  restaurantList.forEach((restaurant) => {
     let cuisineHtml = "";
 
     restaurant.cuisines.forEach((cuisine) => {
@@ -87,9 +120,10 @@ function renderRestaurants() {
   });
 
   document.querySelector(".js-restaurant-grid").innerHTML = restaurantHtml;
+
+
 }
 
-renderRestaurants();
 
 /*
 import { foodItems,fetchFoodData} from "./food-data.js";
