@@ -38,6 +38,7 @@ function handleMenuSearch(restaurantFoodItems) {
 
       const filteredFoodItems = restaurantFoodItems.filter((foodItem) => {
          return foodItem.name.toLowerCase().includes(searchItem); 
+         // check right side contain anyword that left sie has if true that is obj is stored
       });
        /*
         return foodItem.name.toLowerCase() === searchItem;
