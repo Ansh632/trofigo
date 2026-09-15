@@ -11,18 +11,35 @@ const matchingRestaurant = restaurants.find(
 
 
 renderRestaurantHero();
-
+/*
 fetchFoodData().then((foodItems) => {
   const restaurantFoodItems = foodItems.filter(
     foodItem => foodItem.restaurantId === restaurantId
   );
+  console.log(restaurantFoodItems)
 
   renderCategories(restaurantFoodItems);
   renderMenu(restaurantFoodItems);
   handleMenuSearch(restaurantFoodItems);
 
 });
+*/
+/*
+ newly update code now fetch item only gives 9 filtered food item 
+ for the provided resturants id which we pass here and then
+ our fetch passes it to backend which does all the processing
+*/
 
+fetchFoodData(restaurantId).then((foodItems) => {
+
+  console.log(foodItems);
+
+  renderCategories(foodItems);
+
+  renderMenu(foodItems);
+
+  handleMenuSearch(foodItems);
+});
 
 function handleMenuSearch(restaurantFoodItems) {
   const searchBar = document.querySelector('.js-menu-search');

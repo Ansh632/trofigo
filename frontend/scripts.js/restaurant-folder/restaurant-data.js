@@ -65,12 +65,13 @@ export function fetchRestaurantData() {
 
 */
 
+/*
 let foodItems = [];
 
 export function fetchFoodData() {
-  const promise = fetch('http://localhost:3000/api/foods')
+  const promise = fetch('http://localhost:8000/api/foods')
     .then((response) => {
-      return response.json();
+      return response.json()
     })
     .then((data) => {
       foodItems = data;
@@ -81,4 +82,24 @@ export function fetchFoodData() {
      });
 
 return promise;
+}
+*/
+
+let foodItems = [];
+
+export function fetchFoodData(restaurantId) {
+
+  const promise = fetch(
+    `http://localhost:8000/api/foods?restaurantId=${restaurantId}`
+  )
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      foodItems = data;
+
+      return foodItems;
+    });
+
+  return promise;
 }
