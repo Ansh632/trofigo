@@ -19,7 +19,7 @@ const restaurants = [
 
   {
     id: 'restaurant-2',
-    name: 'STACKED.',
+    name: 'STACKED',
     image: 'assets/restaurants/stacked.png',
     description: 'Smash burgers, loaded fries and shakes worth ruining dinner for.',
     cuisines: ['Burgers', 'American', 'Fast Food'],
@@ -504,4 +504,8 @@ const server = http.createServer((req, res) => {
     res.statusCode = 404;
     res.end('Not Found');
   }
+});
+
+server.listen(3000, () => {
+  console.log('Server running on http://localhost:3000');
 });

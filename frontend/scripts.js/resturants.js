@@ -1,10 +1,13 @@
-import { restaurants } from "./restaurant-folder/restaurant-data.js";
+import { fetchRestaurantData } from "./restaurant-folder/restaurant-data.js";
 
+fetchRestaurantData().then((restaurants) => {
 renderRestaurants(restaurants)
+handleRestaurantSearch(restaurants);
+})
 
-handleRestaurantSearch();
 
-function handleRestaurantSearch() {
+
+function handleRestaurantSearch(restaurants) {
   const searchBar = document.querySelector('.js-restaurant-search');
 
   searchBar.addEventListener('keydown', (event) => {
