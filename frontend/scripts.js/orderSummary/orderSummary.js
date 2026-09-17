@@ -1,19 +1,49 @@
-import { cart } from "../cart.js";
-import { formatCurrency } from "../utils/money.js";
-import {getTotalCartQuantity,getOrderTotal} from "./order-calculations.js";
-import { placeOrder } from "../placeOrder.js";
+import {
+  cart
+} from "../cart.js";
 
-export function renderOrderSummary() {
-  const totalCartQuantity = getTotalCartQuantity(cart);
+import {
+  formatCurrency
+} from "../utils/money.js";
 
-   const {
+import {
+  getTotalCartQuantity,
+  getOrderTotal
+} from "./order-calculations.js";
+
+import {
+  placeOrder
+} from "./placeOrder.js";
+
+export function renderOrderSummary(
+  foodItems
+) {
+
+  const totalCartQuantity =
+    getTotalCartQuantity(
+      cart
+    );
+
+
+  const {
+
     subtotal,
+
     deliveryFee,
+
     packagingFee,
+
     totalBeforeTax,
+
     estimatedTax,
+
     orderTotal
-  } = getOrderTotal(cart);
+
+  } = getOrderTotal(
+    cart,
+    foodItems
+  );
+
 
   const orderSummaryHtml = `
     <aside class="order-summary">
@@ -22,7 +52,9 @@ export function renderOrderSummary() {
         Order Summary
       </h2>
 
+
       <div class="summary-row">
+
         <span>
           Items (${totalCartQuantity}):
         </span>
@@ -30,9 +62,12 @@ export function renderOrderSummary() {
         <span>
           ${formatCurrency(subtotal)}
         </span>
+
       </div>
 
+
       <div class="summary-row">
+
         <span>
           Delivery fee:
         </span>
@@ -40,9 +75,12 @@ export function renderOrderSummary() {
         <span>
           ${formatCurrency(deliveryFee)}
         </span>
+
       </div>
 
+
       <div class="summary-row">
+
         <span>
           Packaging fee:
         </span>
@@ -50,9 +88,12 @@ export function renderOrderSummary() {
         <span>
           ${formatCurrency(packagingFee)}
         </span>
+
       </div>
 
+
       <div class="summary-row subtotal">
+
         <span>
           Total before tax:
         </span>
@@ -60,9 +101,12 @@ export function renderOrderSummary() {
         <span>
           ${formatCurrency(totalBeforeTax)}
         </span>
+
       </div>
 
+
       <div class="summary-row">
+
         <span>
           Estimated tax:
         </span>
@@ -70,9 +114,12 @@ export function renderOrderSummary() {
         <span>
           ${formatCurrency(estimatedTax)}
         </span>
+
       </div>
 
+
       <div class="summary-row total">
+
         <span>
           Order total:
         </span>
@@ -80,12 +127,15 @@ export function renderOrderSummary() {
         <span>
           ${formatCurrency(orderTotal)}
         </span>
+
       </div>
 
-      <button 
-        class="place-order-button js-place-order-btn">
+
+      <button
+        class="place-order-button js-place-order-btn"
+      >
         Place your order
-    </button>
+      </button>
 
 
       <div class="secure-message">
@@ -95,8 +145,14 @@ export function renderOrderSummary() {
     </aside>
   `;
 
-  document.querySelector(".js-order-summary").innerHTML =
+
+  document.querySelector(
+    ".js-order-summary"
+  ).innerHTML =
     orderSummaryHtml;
-    placeOrder();
-  
+
+
+  placeOrder(
+    foodItems
+  );
 }
