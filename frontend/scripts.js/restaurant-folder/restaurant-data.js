@@ -87,7 +87,7 @@ return promise;
 */
 
 
-export let restaurants = [];
+ let restaurants = [];
 
 export function fetchRestaurantData() {
   const promise = fetch('http://localhost:3000/api/restaurants')

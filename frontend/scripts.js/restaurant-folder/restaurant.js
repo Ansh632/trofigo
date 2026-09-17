@@ -1,16 +1,17 @@
-import { restaurants, fetchFoodData } from "./restaurant-data.js";
-
+import { fetchRestaurantData, fetchFoodData } from "./restaurant-data.js";
 
 const url = new URL(window.location.href);
 
 const restaurantId = url.searchParams.get("id");
 
-const matchingRestaurant = restaurants.find(
-  restaurant => restaurant.id === restaurantId
-);
+fetchRestaurantData().then((restaurants) => {
+const matchingRestaurant = restaurants.find(restaurant => restaurant.id === restaurantId);
+renderRestaurantHero(matchingRestaurant);
+})
 
 
-renderRestaurantHero();
+
+
 /*
 fetchFoodData().then((foodItems) => {
   const restaurantFoodItems = foodItems.filter(
@@ -78,7 +79,7 @@ function handleMenuSearch(restaurantFoodItems) {
   });
 }
 
-function renderRestaurantHero() {
+function renderRestaurantHero(matchingRestaurant) {
   let cuisineHtml = "";
 
   matchingRestaurant.cuisines.forEach((cuisine) => {
