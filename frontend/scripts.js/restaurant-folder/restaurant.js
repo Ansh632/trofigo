@@ -1,11 +1,18 @@
-import { fetchRestaurantData, fetchFoodData } from "./restaurant-data.js";
+import {fetchRestaurantById,fetchFoodData } from "./restaurant-data.js";
 
 const url = new URL(window.location.href);
 
 const restaurantId = url.searchParams.get("id");
 
+/*
+
 fetchRestaurantData().then((restaurants) => {
 const matchingRestaurant = restaurants.find(restaurant => restaurant.id === restaurantId);
+renderRestaurantHero(matchingRestaurant);
+})
+
+*/
+fetchRestaurantById(restaurantId).then((matchingRestaurant) => {
 renderRestaurantHero(matchingRestaurant);
 })
 

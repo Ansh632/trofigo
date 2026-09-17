@@ -102,6 +102,21 @@ export function fetchRestaurantData() {
       return promise
 }
 
+export function fetchRestaurantById(restaurantId) {
+  const promise = fetch(
+    `http://localhost:3000/api/restaurants/${restaurantId}`
+  )
+    .then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      return data;
+    });
+
+  return promise;
+}
+
+
 let foodItems = [];
 
 export function fetchFoodData(restaurantId) {
