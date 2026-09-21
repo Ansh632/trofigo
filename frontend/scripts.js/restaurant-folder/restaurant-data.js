@@ -135,3 +135,25 @@ export function fetchFoodData(restaurantId) {
 
   return promise;
 }
+
+export function sendOrderData(orderData) {
+  
+  const promise = fetch('http://localhost:3000/api/orders',{
+    method: 'POST',
+    headers: {
+      'Content-Type':'application/json'
+
+    },
+
+     body: JSON.stringify(orderData)
+  
+  }).then((response) => {
+      return response.json();
+    })
+    .then((data) => {
+      return data;
+    });
+
+  return promise;
+  
+}
