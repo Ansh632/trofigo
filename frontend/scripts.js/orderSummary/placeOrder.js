@@ -36,7 +36,15 @@ export function placeOrder(foodItems) {
    // localStorage.setItem('order', JSON.stringify(order));
 
    // window.location.href = "order-confirmation.html";
-     sendOrderData(orderData);
+     //sendOrderData(orderData);
+
+     sendOrderData(orderData).then((order) => {
+
+    sessionStorage.setItem('order',JSON.stringify(order))
+
+    window.location.href ='order-confirmation.html';
+
+  });
   });
 
 }

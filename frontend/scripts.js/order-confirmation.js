@@ -4,10 +4,7 @@ import {
 
 function renderOrderConfirmation() {
 
-  const order =
-    JSON.parse(
-      localStorage.getItem('order')
-    );
+  const order = JSON.parse(sessionStorage.getItem('order'));
 
 
   if (!order) {
