@@ -935,50 +935,55 @@ body {
     </div>
 
     <!-- Change address form -->
-    <form class="address-form js-address-form" style="display: none;">
+   <form class="address-form js-address-form" style="display: none;">
 
-      <input
-        type="text"
-        name="name"
-        placeholder="Name"
-        required
-      >
+  <input
+    type="text"
+    name="name"
+    placeholder="Name"
+    required
+  >
 
-      <input
-        type="tel"
-        name="mobileNo"
-        placeholder="Phone number"
-        maxlength="10"
-        required
-      >
+  <input
+    type="tel"
+    name="mobileNo"
+    placeholder="Phone number"
+    pattern="[6-9][0-9]{9}"
+    maxlength="10"
+    inputmode="numeric"
+    required
+  >
 
-      <input
-        type="text"
-        name="address"
-        placeholder="Address"
-        required
-      >
+  <input
+    type="text"
+    name="address"
+    placeholder="Address"
+    minlength="5"
+    required
+  >
 
-      <input
-        type="text"
-        name="city"
-        placeholder="City"
-        required
-      >
+  <input
+    type="text"
+    name="city"
+    placeholder="City"
+    required
+  >
 
-      <input
-        type="text"
-        name="pincode"
-        placeholder="Pincode"
-        maxlength="6"
-        required
-      >
+  <input
+    type="text"
+    name="pincode"
+    placeholder="Pincode"
+    pattern="[0-9]{6}"
+    maxlength="6"
+    inputmode="numeric"
+    required
+  >
 
-      <button type="submit">
-        Save Address
-      </button>
+  <button type="submit">
+    Save Address
+  </button>
 
-    </form>
+</form>
 
   </div>
 </div>

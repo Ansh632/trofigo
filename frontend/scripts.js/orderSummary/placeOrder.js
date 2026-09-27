@@ -41,7 +41,7 @@ export function placeOrder(foodItems) {
      sendOrderData(orderData).then((order) => {
 
     sessionStorage.setItem('order',JSON.stringify(order))
-
+    localStorage.removeItem('cart');
     window.location.href ='order-confirmation.html';
 
   });
