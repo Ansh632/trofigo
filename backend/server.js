@@ -1,405 +1,560 @@
-// Import Node.js built-in HTTP module
 const http = require('http');
-
-// Import Node.js URL module
 const url = require('url');
-
-// Import restaurant data
-const restaurants = require('./data/restaurant.js');
-
-// Import food item data
-const foodItems = require('./data/food-items.js');
-// import all calculation required for order
-const {getOrderTotal} = require('./order-calculation.js');
-
 const crypto = require('crypto');
-// Create the HTTP server
-const server = http.createServer((req, res) => {
 
-  // ==================================================
-  // CORS HEADERS
-  // ==================================================
+const restaurants = require('./data/restaurant.js');
+const foodItems = require('./data/food-items.js');
 
-  // Allow requests from any frontend origin
+const {
+  getOrderTotal
+} = require('./order-calculations.js');
+
+
+// Replace with your actual frontend origin
+const FRONTEND_ORIGIN = 'http://127.0.0.1:5500';
+
+// Maximum accepted order request: 64 KB
+const MAX_BODY_BYTES = 64 * 1024;
+
+
+// Send consistent JSON responses
+function sendJson(res, statusCode, data) {
+
+  res.statusCode = statusCode;
+
   res.setHeader(
-    'Access-Control-Allow-Origin',
-    '*'
+    'Content-Type',
+    'application/json'
   );
 
-  // Tell the browser which HTTP methods are allowed
+  res.end(JSON.stringify(data));
+}
+
+
+// Check that a value is meaningful text
+function isFilledText(value) {
+
+  return (
+    typeof value === 'string' &&
+    value.trim().length > 0
+  );
+
+}
+
+
+const server = http.createServer((req, res) => {
+
+  /*
+    CORS
+  */
+
+  const requestOrigin = req.headers.origin;
+
+  if (
+    requestOrigin &&
+    requestOrigin !== FRONTEND_ORIGIN
+  ) {
+
+    sendJson(res, 403, {
+      message: 'Origin not allowed.'
+    });
+
+    return;
+  }
+
+  if (requestOrigin === FRONTEND_ORIGIN) {
+
+    res.setHeader(
+      'Access-Control-Allow-Origin',
+      FRONTEND_ORIGIN
+    );
+
+    res.setHeader('Vary', 'Origin');
+  }
+
   res.setHeader(
     'Access-Control-Allow-Methods',
     'GET, POST, OPTIONS'
   );
 
-  // Tell the browser which request headers are allowed
   res.setHeader(
     'Access-Control-Allow-Headers',
     'Content-Type'
   );
 
 
-  // ==================================================
-  // CORS PREFLIGHT REQUEST
-  // ==================================================
-
-  // Browser may send an OPTIONS request before
-  // sending the actual request
   if (req.method === 'OPTIONS') {
 
-    // 204 means request succeeded with no response body
     res.statusCode = 204;
-
-    // Finish the response
     res.end();
 
-    // Stop executing the rest of the server code
     return;
   }
 
 
-  // Parse the incoming URL
-  // true also parses query parameters into an object
   const myUrl = url.parse(req.url, true);
 
 
-  // ==================================================
-  // GET ALL RESTAURANTS
-  // GET /api/restaurants
-  // ==================================================
+  /*
+    GET ALL RESTAURANTS
+  */
 
   if (
     req.method === 'GET' &&
     myUrl.pathname === '/api/restaurants'
   ) {
 
-    // Tell the client that the response contains JSON
-    res.setHeader(
-      'Content-Type',
-      'application/json'
-    );
+    sendJson(res, 200, restaurants);
 
-    // Convert restaurants array to JSON and send it
-    res.end(
-      JSON.stringify(restaurants)
-    );
-
-    // Stop executing the remaining route checks
     return;
   }
 
 
-  // ==================================================
-  // GET ONE RESTAURANT
-  // GET /api/restaurants/:id
-  // ==================================================
+  /*
+    GET ONE RESTAURANT
+  */
 
   else if (
     req.method === 'GET' &&
     myUrl.pathname.startsWith('/api/restaurants/')
   ) {
 
-    // Example:
-    // /api/restaurants/restaurant-1
-    //
-    // split('/') gives:
-    // ['', 'api', 'restaurants', 'restaurant-1']
-    //
-    // index 3 contains the restaurant ID
     const restaurantId =
       myUrl.pathname.split('/')[3];
 
-
-    // Search for the restaurant with the matching ID
     const matchingRestaurant =
       restaurants.find((restaurant) => {
-
-        // find() stops when this condition becomes true
         return restaurant.id === restaurantId;
-
       });
 
 
-    // If no restaurant was found
     if (!matchingRestaurant) {
 
-      // Set HTTP status to 404
-      res.statusCode = 404;
+      sendJson(res, 404, {
+        message: 'Restaurant not found.'
+      });
 
-      // Tell the client the response contains JSON
-      res.setHeader(
-        'Content-Type',
-        'application/json'
-      );
-
-      // Send an error message
-      res.end(
-        JSON.stringify({
-          message: 'Restaurant not found'
-        })
-      );
-
-      // Stop executing this request
       return;
     }
 
 
-    // Tell the client the response contains JSON
-    res.setHeader(
-      'Content-Type',
-      'application/json'
-    );
+    sendJson(res, 200, matchingRestaurant);
 
-    // Send the matching restaurant
-    res.end(
-      JSON.stringify(matchingRestaurant)
-    );
-
-    // Stop executing the remaining route checks
     return;
   }
 
 
-  // ==================================================
-  // GET FOODS BELONGING TO A RESTAURANT
-  // GET /api/foods?restaurantId=restaurant-1
-  // ==================================================
+  /*
+    GET RESTAURANT FOOD ITEMS
+  */
 
   else if (
     req.method === 'GET' &&
     myUrl.pathname === '/api/foods'
   ) {
 
-    // Read restaurantId from the query parameters
     const restaurantId =
       myUrl.query.restaurantId;
 
-
-    // Keep only food items belonging to that restaurant
     const restaurantFoodItems =
       foodItems.filter((foodItem) => {
-
-        // filter() keeps the food item when this is true
         return foodItem.restaurantId === restaurantId;
-
       });
 
 
-    // Tell the client the response contains JSON
-    res.setHeader(
-      'Content-Type',
-      'application/json'
-    );
+    sendJson(res, 200, restaurantFoodItems);
 
-    // Send the filtered food items
-    res.end(
-      JSON.stringify(restaurantFoodItems)
-    );
-
-    // Stop executing the remaining route checks
     return;
   }
 
 
-  // ==================================================
-  // POST NEW ORDER
-  // POST /api/orders
-  // ==================================================
+  /*
+    CREATE ORDER
+  */
 
-  else if (req.method === 'POST' && myUrl.pathname === '/api/orders')  {
+  else if (
+    req.method === 'POST' &&
+    myUrl.pathname === '/api/orders'
+  ) {
 
-  // This variable will collect the complete request body.
-  // The frontend sent orderData as JSON using JSON.stringify().
-  let body = '';
-
-
-  // 'data' fires whenever some request-body data becomes
-  // available through the req stream.
-  // The body may arrive in one chunk or multiple chunks.
-  req.on('data', (chunk) => {
-
-    // Add the current chunk onto everything
-    // we have already received.
-    body += chunk;
-
-  });
+    // Accept JSON request bodies
+    const contentType = (
+      req.headers['content-type'] || ''
+    ).split(';')[0].trim().toLowerCase();
 
 
-  // 'end' fires when Node knows that the complete
-  // request body has finished arriving.
-  req.on('end', () => {
+    if (contentType !== 'application/json') {
 
-    // body is currently a JSON string.
-    // Convert it back into a normal JavaScript object.
-    const orderData =
-      JSON.parse(body);
-
-
-    // The frontend only sent foodId and quantity.
-    // We now create a new trusted orderItems array.
-    const orderItems =
-      orderData.items.map((item) => {
-
-
-        // Find the real food inside our backend food data
-        // using the foodId sent by the frontend.
-        const matchingFoodItem =
-          foodItems.find((foodItem) => {
-
-            return item.foodId ===
-              foodItem.id;
-
-          });
-
-
-        // Create the version of the item that will
-        // actually be stored inside the final order.
-        //
-        // foodId and quantity come from the customer's choice.
-        // name and price come from our trusted backend data.
-        return {
-
-          foodId:
-            item.foodId,
-
-          quantity:
-            item.quantity,
-
-          name:
-            matchingFoodItem.name,
-
-          pricePaise:
-            matchingFoodItem.pricePaise
-
-        };
-
+      sendJson(res, 415, {
+        message: 'Content-Type must be application/json.'
       });
 
-
-    // Calculate the trusted subtotal, fees, tax,
-    // and final total using the orderItems we just created.
-    //
-    // This returns an object containing:
-    // subtotal, deliveryFee, packagingFee,
-    // totalBeforeTax, estimatedTax and orderTotal.
-    const orderTotals =
-      getOrderTotal(orderItems);
+      return;
+    }
 
 
-    // Create the final order object.
-    // This is the actual order that our backend creates.
-    const order = {
+    let body = '';
+    let bodyBytes = 0;
+    let bodyTooLarge = false;
 
 
-      // Generate a unique ID for this order.
-      // The backend controls the order ID instead
-      // of trusting the frontend to create one.
-      id:
-        crypto.randomUUID(),
+    req.setEncoding('utf8');
 
 
-      // Store our trusted orderItems array.
-      items:
-        orderItems,
+    req.on('data', (chunk) => {
+
+      if (bodyTooLarge) {
+        return;
+      }
+
+      bodyBytes += Buffer.byteLength(chunk, 'utf8');
 
 
-      // The delivery address was entered by the customer,
-      // so take it from the received orderData.
-      deliveryAddress:
-        orderData.deliveryAddress,
+      if (bodyBytes > MAX_BODY_BYTES) {
+
+        bodyTooLarge = true;
+        body = '';
+
+        return;
+      }
 
 
-      // The payment method was also selected
-      // by the customer on the frontend.
-      paymentMethod:
-        orderData.paymentMethod,
+      body += chunk;
+
+    });
 
 
-      // Spread all calculated total properties
-      // directly into the order object.
-      //
-      // For example:
-      // subtotal
-      // deliveryFee
-      // packagingFee
-      // totalBeforeTax
-      // estimatedTax
-      // orderTotal
-      ...orderTotals,
+    req.on('end', () => {
+
+      if (bodyTooLarge) {
+
+        sendJson(res, 413, {
+          message: 'Order request is too large.'
+        });
+
+        return;
+      }
 
 
-      // New orders start with the status "placed".
-      // The backend controls order status.
-      status:
-        'placed',
+      /*
+        PARSE JSON
+      */
+
+      let orderData;
+
+      try {
+
+        orderData = JSON.parse(body);
+
+      } catch (error) {
+
+        sendJson(res, 400, {
+          message: 'Invalid JSON request body.'
+        });
+
+        return;
+      }
 
 
-      // Store the exact time the backend created the order.
-      // toISOString() gives us a standard date/time string.
-      placedAt:
-        new Date().toISOString()
+      /*
+        VALIDATE AND CREATE ORDER
+      */
 
-    };
+      try {
 
+        // Validate the overall order object
+        if (
+          !orderData ||
+          typeof orderData !== 'object' ||
+          Array.isArray(orderData)
+        ) {
 
-    // 201 means "Created".
-    // It tells the frontend that a new resource
-    // (our order) was successfully created.
-    res.statusCode = 201;
+          sendJson(res, 400, {
+            message: 'Invalid order data.'
+          });
 
-
-    // Tell the frontend that the response body
-    // we are sending back contains JSON.
-    res.setHeader(
-      'Content-Type',
-      'application/json'
-    );
-
-
-    // order is currently a JavaScript object.
-    //
-    // Convert it into JSON and send it
-    // back to the frontend as the HTTP response body.
-    res.end(
-      JSON.stringify(order)
-    );
-
-  });
+          return;
+        }
 
 
-  // We have matched POST /api/orders and registered
-  // everything needed to handle its request body.
-  //
-  // Stop the main server request handler from
-  // continuing into any later route-handling code.
-  return;
-}
+        // Validate the items array
+        if (
+          !Array.isArray(orderData.items) ||
+          orderData.items.length === 0 ||
+          orderData.items.length > 50
+        ) {
 
-  // ==================================================
-  // ROUTE NOT FOUND
-  // ==================================================
+          sendJson(res, 400, {
+            message: 'Order must contain 1 to 50 items.'
+          });
+
+          return;
+        }
+
+
+        /*
+          VALIDATE FOOD ITEMS
+        */
+
+        const orderItems = [];
+
+
+        for (const item of orderData.items) {
+
+          if (
+            !item ||
+            typeof item !== 'object' ||
+            Array.isArray(item) ||
+            !isFilledText(item.foodId)
+          ) {
+
+            sendJson(res, 400, {
+              message: 'Invalid food item.'
+            });
+
+            return;
+          }
+
+
+          if (
+            !Number.isInteger(item.quantity) ||
+            item.quantity < 1 ||
+            item.quantity > 20
+          ) {
+
+            sendJson(res, 400, {
+              message: 'Quantity must be between 1 and 20.'
+            });
+
+            return;
+          }
+
+
+          const matchingFoodItem =
+            foodItems.find((foodItem) => {
+              return foodItem.id === item.foodId;
+            });
+
+
+          if (!matchingFoodItem) {
+
+            sendJson(res, 400, {
+              message: `Invalid food ID: ${item.foodId}`
+            });
+
+            return;
+          }
+
+
+          orderItems.push({
+            foodId: matchingFoodItem.id,
+            quantity: item.quantity,
+            name: matchingFoodItem.name,
+            pricePaise: matchingFoodItem.pricePaise
+          });
+
+        }
+
+
+        /*
+          VALIDATE DELIVERY ADDRESS
+        */
+
+        const deliveryAddress =
+          orderData.deliveryAddress;
+
+
+        if (
+          !deliveryAddress ||
+          typeof deliveryAddress !== 'object' ||
+          Array.isArray(deliveryAddress)
+        ) {
+
+          sendJson(res, 400, {
+            message: 'Delivery address is required.'
+          });
+
+          return;
+        }
+
+
+        const {
+          name,
+          phone,
+          address,
+          city,
+          pincode
+        } = deliveryAddress;
+
+
+        if (
+          !isFilledText(name) ||
+          !isFilledText(phone) ||
+          !isFilledText(address) ||
+          !isFilledText(city) ||
+          !isFilledText(pincode)
+        ) {
+
+          sendJson(res, 400, {
+            message: 'All delivery address fields are required.'
+          });
+
+          return;
+        }
+
+
+        const mobilePattern = /^[6-9][0-9]{9}$/;
+        const pincodePattern = /^[0-9]{6}$/;
+
+
+        if (!mobilePattern.test(phone.trim())) {
+
+          sendJson(res, 400, {
+            message: 'Invalid mobile number.'
+          });
+
+          return;
+        }
+
+
+        if (address.trim().length < 5) {
+
+          sendJson(res, 400, {
+            message: 'Delivery address is too short.'
+          });
+
+          return;
+        }
+
+
+        if (!pincodePattern.test(pincode.trim())) {
+
+          sendJson(res, 400, {
+            message: 'Invalid pincode.'
+          });
+
+          return;
+        }
+
+
+        /*
+          VALIDATE PAYMENT METHOD
+        */
+
+        const allowedPayments = [
+          'cash',
+          'upi',
+          'card'
+        ];
+
+
+        if (
+          !allowedPayments.includes(
+            orderData.paymentMethod
+          )
+        ) {
+
+          sendJson(res, 400, {
+            message: 'Invalid payment method.'
+          });
+
+          return;
+        }
+
+
+        /*
+          CREATE TRUSTED ORDER
+        */
+
+        const orderTotals =
+          getOrderTotal(orderItems);
+
+
+        const order = {
+          id: crypto.randomUUID(),
+
+          items: orderItems,
+
+          deliveryAddress: {
+            name: name.trim(),
+            phone: phone.trim(),
+            address: address.trim(),
+            city: city.trim(),
+            pincode: pincode.trim()
+          },
+
+          paymentMethod: orderData.paymentMethod,
+
+          ...orderTotals,
+
+          status: 'placed',
+
+          placedAt: new Date().toISOString()
+        };
+
+
+        sendJson(res, 201, order);
+
+
+      } catch (error) {
+
+        console.error(
+          'Order processing error:',
+          error
+        );
+
+        if (!res.writableEnded) {
+
+          sendJson(res, 500, {
+            message: 'Internal server error.'
+          });
+
+        }
+
+      }
+
+    });
+
+
+    req.on('error', (error) => {
+
+      console.error(
+        'Request body error:',
+        error
+      );
+
+      if (!res.writableEnded) {
+
+        sendJson(res, 400, {
+          message: 'Could not read request body.'
+        });
+
+      }
+
+    });
+
+
+    return;
+  }
+
+
+  /*
+    UNKNOWN ROUTE
+  */
 
   else {
 
-    // No route above matched the request
-    res.statusCode = 404;
-
-    // Send a simple 404 response
-    res.end('Not Found');
+    sendJson(res, 404, {
+      message: 'Route not found.'
+    });
 
   }
 
 });
 
 
-// ==================================================
-// START SERVER
-// ==================================================
-
-// Start listening for requests on port 3000
 server.listen(3000, () => {
 
-  // Runs once the server has successfully started
   console.log(
     'Server running on http://localhost:3000'
   );
