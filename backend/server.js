@@ -5,9 +5,8 @@ const crypto = require('crypto');
 const restaurants = require('./data/restaurant.js');
 const foodItems = require('./data/food-items.js');
 
-const {
-  getOrderTotal
-} = require('./order-calculations.js');
+const {getOrderTotal} = require('./order-calculations.js');
+const { saveOrder } = require('./save-order.js');
 
 
 // Replace with your actual frontend origin
@@ -224,7 +223,7 @@ const server = http.createServer((req, res) => {
     });
 
 
-    req.on('end', () => {
+    req.on('end', async () => {
 
       if (bodyTooLarge) {
 
@@ -493,8 +492,9 @@ const server = http.createServer((req, res) => {
         };
 
 
-        sendJson(res, 201, order);
+        await saveOrder(order);
 
+        sendJson(res, 201, order);
 
       } catch (error) {
 
