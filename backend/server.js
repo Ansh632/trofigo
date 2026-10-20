@@ -1,6 +1,7 @@
 const http = require('http');
 const url = require('url');
 const crypto = require('crypto');
+const PORT = process.env.PORT || 3000;
 
 const restaurants = require('./data/restaurant.js');
 const foodItems = require('./data/food-items.js');
@@ -9,8 +10,11 @@ const {getOrderTotal} = require('./order-calculations.js');
 const { saveOrder } = require('./save-order.js');
 
 
-// Replace with your actual frontend origin
-const FRONTEND_ORIGIN = 'http://127.0.0.1:5500';
+const FRONTEND_ORIGINS = [
+  'http://127.0.0.1:5500',
+  'http://localhost:5500',
+  process.env.FRONTEND_ORIGIN
+].filter(Boolean);
 
 // Maximum accepted order request: 64 KB
 const MAX_BODY_BYTES = 64 * 1024;
@@ -18,7 +22,6 @@ const MAX_BODY_BYTES = 64 * 1024;
 
 // Send consistent JSON responses
 function sendJson(res, statusCode, data) {
-
   res.statusCode = statusCode;
 
   res.setHeader(
@@ -32,12 +35,10 @@ function sendJson(res, statusCode, data) {
 
 // Check that a value is meaningful text
 function isFilledText(value) {
-
   return (
     typeof value === 'string' &&
     value.trim().length > 0
   );
-
 }
 
 
@@ -47,48 +48,48 @@ const server = http.createServer((req, res) => {
     CORS
   */
 
-  const requestOrigin = req.headers.origin;
+ 
+const requestOrigin = req.headers.origin;
 
-  if (
-    requestOrigin &&
-    requestOrigin !== FRONTEND_ORIGIN
-  ) {
+if (
+  requestOrigin &&
+  !FRONTEND_ORIGINS.includes(requestOrigin)
+) {
+  sendJson(res, 403, {
+    message: 'Origin not allowed.'
+  });
 
-    sendJson(res, 403, {
-      message: 'Origin not allowed.'
-    });
+  return;
+}
 
-    return;
-  }
-
-  if (requestOrigin === FRONTEND_ORIGIN) {
-
-    res.setHeader(
-      'Access-Control-Allow-Origin',
-      FRONTEND_ORIGIN
-    );
-
-    res.setHeader('Vary', 'Origin');
-  }
-
+if (
+  requestOrigin &&
+  FRONTEND_ORIGINS.includes(requestOrigin)
+) {
   res.setHeader(
-    'Access-Control-Allow-Methods',
-    'GET, POST, OPTIONS'
+    'Access-Control-Allow-Origin',
+    requestOrigin
   );
 
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'Content-Type'
-  );
+  res.setHeader('Vary', 'Origin');
+}
 
+res.setHeader(
+  'Access-Control-Allow-Methods',
+  'GET, POST, OPTIONS'
+);
 
-  if (req.method === 'OPTIONS') {
+res.setHeader(
+  'Access-Control-Allow-Headers',
+  'Content-Type'
+);
 
-    res.statusCode = 204;
-    res.end();
+if (req.method === 'OPTIONS') {
+  res.statusCode = 204;
+  res.end();
 
-    return;
-  }
+  return;
+}
 
 
   const myUrl = url.parse(req.url, true);
@@ -102,7 +103,6 @@ const server = http.createServer((req, res) => {
     req.method === 'GET' &&
     myUrl.pathname === '/api/restaurants'
   ) {
-
     sendJson(res, 200, restaurants);
 
     return;
@@ -117,7 +117,6 @@ const server = http.createServer((req, res) => {
     req.method === 'GET' &&
     myUrl.pathname.startsWith('/api/restaurants/')
   ) {
-
     const restaurantId =
       myUrl.pathname.split('/')[3];
 
@@ -126,16 +125,13 @@ const server = http.createServer((req, res) => {
         return restaurant.id === restaurantId;
       });
 
-
     if (!matchingRestaurant) {
-
       sendJson(res, 404, {
         message: 'Restaurant not found.'
       });
 
       return;
     }
-
 
     sendJson(res, 200, matchingRestaurant);
 
@@ -151,7 +147,6 @@ const server = http.createServer((req, res) => {
     req.method === 'GET' &&
     myUrl.pathname === '/api/foods'
   ) {
-
     const restaurantId =
       myUrl.query.restaurantId;
 
@@ -159,7 +154,6 @@ const server = http.createServer((req, res) => {
       foodItems.filter((foodItem) => {
         return foodItem.restaurantId === restaurantId;
       });
-
 
     sendJson(res, 200, restaurantFoodItems);
 
@@ -181,9 +175,7 @@ const server = http.createServer((req, res) => {
       req.headers['content-type'] || ''
     ).split(';')[0].trim().toLowerCase();
 
-
     if (contentType !== 'application/json') {
-
       sendJson(res, 415, {
         message: 'Content-Type must be application/json.'
       });
@@ -196,37 +188,28 @@ const server = http.createServer((req, res) => {
     let bodyBytes = 0;
     let bodyTooLarge = false;
 
-
     req.setEncoding('utf8');
 
-
     req.on('data', (chunk) => {
-
       if (bodyTooLarge) {
         return;
       }
 
       bodyBytes += Buffer.byteLength(chunk, 'utf8');
 
-
       if (bodyBytes > MAX_BODY_BYTES) {
-
         bodyTooLarge = true;
         body = '';
 
         return;
       }
 
-
       body += chunk;
-
     });
 
 
     req.on('end', async () => {
-
       if (bodyTooLarge) {
-
         sendJson(res, 413, {
           message: 'Order request is too large.'
         });
@@ -242,11 +225,9 @@ const server = http.createServer((req, res) => {
       let orderData;
 
       try {
-
         orderData = JSON.parse(body);
 
       } catch (error) {
-
         sendJson(res, 400, {
           message: 'Invalid JSON request body.'
         });
@@ -267,7 +248,6 @@ const server = http.createServer((req, res) => {
           typeof orderData !== 'object' ||
           Array.isArray(orderData)
         ) {
-
           sendJson(res, 400, {
             message: 'Invalid order data.'
           });
@@ -282,7 +262,6 @@ const server = http.createServer((req, res) => {
           orderData.items.length === 0 ||
           orderData.items.length > 50
         ) {
-
           sendJson(res, 400, {
             message: 'Order must contain 1 to 50 items.'
           });
@@ -301,16 +280,13 @@ const server = http.createServer((req, res) => {
 
         const seenFoodIds = new Set();
 
-
         for (const item of orderData.items) {
-
           if (
             !item ||
             typeof item !== 'object' ||
             Array.isArray(item) ||
             !isFilledText(item.foodId)
           ) {
-
             sendJson(res, 400, {
               message: 'Invalid food item.'
             });
@@ -318,13 +294,11 @@ const server = http.createServer((req, res) => {
             return;
           }
 
-
           if (
             !Number.isInteger(item.quantity) ||
             item.quantity < 1 ||
             item.quantity > 20
           ) {
-
             sendJson(res, 400, {
               message: 'Quantity must be between 1 and 20.'
             });
@@ -332,15 +306,12 @@ const server = http.createServer((req, res) => {
             return;
           }
 
-
           const matchingFoodItem =
             foodItems.find((foodItem) => {
               return foodItem.id === item.foodId;
             });
 
-
           if (!matchingFoodItem) {
-
             sendJson(res, 400, {
               message: `Invalid food ID: ${item.foodId}`
             });
@@ -348,8 +319,6 @@ const server = http.createServer((req, res) => {
             return;
           }
 
-
-          
           if (seenFoodIds.has(matchingFoodItem.id)) {
             sendJson(res, 400, {
               message: 'Duplicate food items are not allowed.'
@@ -359,7 +328,6 @@ const server = http.createServer((req, res) => {
           }
 
           seenFoodIds.add(matchingFoodItem.id);
-
 
           if (orderRestaurantId === null) {
             orderRestaurantId = matchingFoodItem.restaurantId;
@@ -371,15 +339,12 @@ const server = http.createServer((req, res) => {
             return;
           }
 
-
-
           orderItems.push({
             foodId: matchingFoodItem.id,
             quantity: item.quantity,
             name: matchingFoodItem.name,
             pricePaise: matchingFoodItem.pricePaise
           });
-
         }
 
 
@@ -390,20 +355,17 @@ const server = http.createServer((req, res) => {
         const deliveryAddress =
           orderData.deliveryAddress;
 
-
         if (
           !deliveryAddress ||
           typeof deliveryAddress !== 'object' ||
           Array.isArray(deliveryAddress)
         ) {
-
           sendJson(res, 400, {
             message: 'Delivery address is required.'
           });
 
           return;
         }
-
 
         const {
           name,
@@ -413,7 +375,6 @@ const server = http.createServer((req, res) => {
           pincode
         } = deliveryAddress;
 
-
         if (
           !isFilledText(name) ||
           !isFilledText(phone) ||
@@ -421,7 +382,6 @@ const server = http.createServer((req, res) => {
           !isFilledText(city) ||
           !isFilledText(pincode)
         ) {
-
           sendJson(res, 400, {
             message: 'All delivery address fields are required.'
           });
@@ -429,13 +389,10 @@ const server = http.createServer((req, res) => {
           return;
         }
 
-
         const mobilePattern = /^[6-9][0-9]{9}$/;
         const pincodePattern = /^[0-9]{6}$/;
 
-
         if (!mobilePattern.test(phone.trim())) {
-
           sendJson(res, 400, {
             message: 'Invalid mobile number.'
           });
@@ -443,9 +400,7 @@ const server = http.createServer((req, res) => {
           return;
         }
 
-
         if (address.trim().length < 5) {
-
           sendJson(res, 400, {
             message: 'Delivery address is too short.'
           });
@@ -453,9 +408,7 @@ const server = http.createServer((req, res) => {
           return;
         }
 
-
         if (!pincodePattern.test(pincode.trim())) {
-
           sendJson(res, 400, {
             message: 'Invalid pincode.'
           });
@@ -474,13 +427,11 @@ const server = http.createServer((req, res) => {
           'card'
         ];
 
-
         if (
           !allowedPayments.includes(
             orderData.paymentMethod
           )
         ) {
-
           sendJson(res, 400, {
             message: 'Invalid payment method.'
           });
@@ -495,7 +446,6 @@ const server = http.createServer((req, res) => {
 
         const orderTotals =
           getOrderTotal(orderItems);
-
 
         const order = {
           id: crypto.randomUUID(),
@@ -519,48 +469,37 @@ const server = http.createServer((req, res) => {
           placedAt: new Date().toISOString()
         };
 
-
         await saveOrder(order);
 
         sendJson(res, 201, order);
 
       } catch (error) {
-
         console.error(
           'Order processing error:',
           error
         );
 
         if (!res.writableEnded) {
-
           sendJson(res, 500, {
             message: 'Internal server error.'
           });
-
         }
-
       }
-
     });
 
 
     req.on('error', (error) => {
-
       console.error(
         'Request body error:',
         error
       );
 
       if (!res.writableEnded) {
-
         sendJson(res, 400, {
           message: 'Could not read request body.'
         });
-
       }
-
     });
-
 
     return;
   }
@@ -571,20 +510,14 @@ const server = http.createServer((req, res) => {
   */
 
   else {
-
     sendJson(res, 404, {
       message: 'Route not found.'
     });
-
   }
 
 });
 
 
-server.listen(3000, () => {
-
-  console.log(
-    'Server running on http://localhost:3000'
-  );
-
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
