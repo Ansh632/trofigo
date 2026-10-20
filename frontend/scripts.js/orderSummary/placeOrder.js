@@ -1,4 +1,3 @@
-
 import { cart } from "../cart.js";
 import { userDetails, paymentMethod } from "./delivery-info.js";
 import { sendOrderData } from "../restaurant-folder/restaurant-data.js";

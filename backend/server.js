@@ -297,6 +297,10 @@ const server = http.createServer((req, res) => {
 
         const orderItems = [];
 
+        let orderRestaurantId = null;
+
+        const seenFoodIds = new Set();
+
 
         for (const item of orderData.items) {
 
@@ -343,6 +347,30 @@ const server = http.createServer((req, res) => {
 
             return;
           }
+
+
+          
+          if (seenFoodIds.has(matchingFoodItem.id)) {
+            sendJson(res, 400, {
+              message: 'Duplicate food items are not allowed.'
+            });
+
+            return;
+          }
+
+          seenFoodIds.add(matchingFoodItem.id);
+
+
+          if (orderRestaurantId === null) {
+            orderRestaurantId = matchingFoodItem.restaurantId;
+          } else if (orderRestaurantId !== matchingFoodItem.restaurantId) {
+            sendJson(res, 400, {
+              message: 'All food items must belong to the same restaurant.'
+            });
+
+            return;
+          }
+
 
 
           orderItems.push({
