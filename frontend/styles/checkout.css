@@ -1,0 +1,839 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  background-color: #eaeded;
+
+  color: #111;
+}
+
+
+/* ========================================
+   CHECKOUT HEADER
+======================================== */
+
+.checkout-header {
+  width: 100%;
+
+  min-height: 64px;
+
+  background-color: #131921;
+
+  color: white;
+}
+
+
+.checkout-header-content {
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding: 10px 25px;
+
+  min-height: 64px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 1fr;
+
+  align-items: center;
+}
+
+
+/* Logo */
+
+.checkout-logo a {
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 27px;
+
+  font-weight: bold;
+}
+
+
+/* Checkout title */
+
+.checkout-title {
+  text-align: center;
+
+  font-size: 22px;
+
+  font-weight: 500;
+}
+
+
+.back-to-cart {
+  color: #febd69;
+
+  text-decoration: none;
+
+  font-size: 15px;
+}
+
+
+.back-to-cart:hover {
+  text-decoration: underline;
+}
+
+
+/* Secure checkout */
+
+.secure-checkout {
+  display: flex;
+
+  justify-content: flex-end;
+
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 14px;
+
+  color: #ddd;
+}
+
+
+.lock-icon {
+  font-size: 18px;
+}
+
+
+/* ========================================
+   MAIN
+======================================== */
+
+.checkout-main {
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  padding: 30px 20px 60px;
+}
+
+
+.page-title {
+  font-size: 28px;
+
+  font-weight: 500;
+
+  margin: 0 0 25px;
+}
+
+
+/* ========================================
+   TWO COLUMN LAYOUT
+======================================== */
+
+.checkout-layout {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 350px;
+
+  gap: 25px;
+
+  align-items: start;
+}
+
+
+/* ========================================
+   LEFT ORDER SECTION
+======================================== */
+
+.order-section {
+  min-width: 0;
+}
+
+
+.section-title {
+  background-color: white;
+
+  border-bottom: 1px solid #ddd;
+
+  padding: 18px 20px;
+
+  font-size: 20px;
+
+  font-weight: bold;
+}
+
+
+/* ========================================
+   ORDER ITEMS
+======================================== */
+
+.order-items {
+  background-color: white;
+}
+
+
+.order-item {
+  display: flex;
+
+  gap: 20px;
+
+  padding: 22px 20px;
+
+  border-bottom: 1px solid #ddd;
+}
+
+
+/* Food image */
+
+.item-image-container {
+  width: 170px;
+
+  height: 150px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+}
+
+
+.item-image {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* Item information */
+
+.item-details {
+  flex: 1;
+}
+
+
+.item-name {
+  margin: 0 0 8px;
+
+  font-size: 19px;
+
+  font-weight: 600;
+}
+
+
+.item-price {
+  font-size: 20px;
+
+  font-weight: bold;
+
+  margin-bottom: 7px;
+}
+
+
+.item-restaurant {
+  color: #555;
+
+  font-size: 14px;
+
+  margin-bottom: 18px;
+}
+
+
+/* Item actions */
+
+.item-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 14px;
+}
+
+
+.quantity-select {
+  padding: 7px 10px;
+
+  border: 1px solid #aaa;
+
+  border-radius: 5px;
+
+  background-color: white;
+
+  cursor: pointer;
+}
+
+
+.remove-button {
+  border: none;
+
+  background: none;
+
+  color: #007185;
+
+  cursor: pointer;
+
+  font-size: 14px;
+}
+
+
+.remove-button:hover {
+  color: #c7511f;
+
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   DELIVERY
+======================================== */
+
+.delivery-section {
+  margin-top: 25px;
+}
+
+
+.delivery-box {
+  background-color: white;
+
+  padding: 20px;
+}
+
+
+.delivery-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 12px;
+}
+
+
+.change-button {
+  border: none;
+
+  background: none;
+
+  color: #007185;
+
+  cursor: pointer;
+
+  font-size: 14px;
+}
+
+
+.change-button:hover {
+  text-decoration: underline;
+}
+
+
+.address {
+  line-height: 1.6;
+
+  color: #444;
+
+  font-size: 15px;
+}
+
+/* ========================================
+   ADDRESS FORM
+======================================== */
+
+.address-form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.address-form input {
+  width: 100%;
+  padding: 11px 12px;
+
+  border: 1px solid #aaa;
+  border-radius: 4px;
+
+  background-color: white;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.address-form input:focus {
+  border-color: #007185;
+  box-shadow: 0 0 0 2px rgba(0, 113, 133, 0.12);
+}
+
+.address-form input::placeholder {
+  color: #777;
+}
+
+
+/* Address should take the full width */
+
+.address-form input[name="address"] {
+  grid-column: 1 / -1;
+}
+
+
+/* Save button */
+
+.address-form button[type="submit"] {
+  grid-column: 1 / -1;
+
+  justify-self: start;
+
+  padding: 10px 22px;
+
+  border: 1px solid #a88734;
+  border-radius: 20px;
+
+  background-color: #ffd814;
+
+  color: #111;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: background-color 0.15s;
+}
+
+.address-form button[type="submit"]:hover {
+  background-color: #f7ca00;
+}
+
+.address-form button[type="submit"]:active {
+  background-color: #f0c000;
+}
+
+
+/* ========================================
+   MOBILE ADDRESS FORM
+======================================== */
+
+@media (max-width: 600px) {
+
+  .address-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .address-form input[name="address"] {
+    grid-column: auto;
+  }
+
+  .address-form button[type="submit"] {
+    grid-column: auto;
+    width: 100%;
+  }
+
+}
+/* ========================================
+   PAYMENT
+======================================== */
+
+.payment-section {
+  margin-top: 25px;
+}
+
+
+.payment-box {
+  background-color: white;
+
+  padding: 20px;
+}
+
+
+.payment-option {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 12px 0;
+
+  cursor: pointer;
+
+  font-size: 15px;
+}
+
+
+.payment-option input {
+  width: 17px;
+
+  height: 17px;
+}
+/* ========================================
+   CARD PAYMENT UI
+======================================== */
+
+.js-card-payment {
+  width: 100%;
+  max-width: 520px;
+
+  margin-top: 15px;
+  padding: 22px;
+
+  background-color: #f7fafa;
+
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+}
+
+
+/* Card Details heading */
+
+.js-card-payment .payment-details-title {
+  font-size: 18px;
+  font-weight: 600;
+
+  margin-bottom: 20px;
+
+  color: #111;
+}
+
+
+/* Each input section */
+
+.js-card-payment .card-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  margin-bottom: 16px;
+}
+
+
+/* Labels */
+
+.js-card-payment .card-field label {
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #333;
+}
+
+
+/* Inputs */
+
+.js-card-payment .card-field input {
+  width: 100%;
+
+  padding: 11px 12px;
+
+  border: 1px solid #888c8c;
+  border-radius: 5px;
+
+  background-color: white;
+
+  font-family: inherit;
+  font-size: 15px;
+
+  outline: none;
+
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+
+/* Placeholder */
+
+.js-card-payment .card-field input::placeholder {
+  color: #777;
+}
+
+
+/* Input focus */
+
+.js-card-payment .card-field input:focus {
+  border-color: #007185;
+
+  box-shadow:
+    0 0 0 2px rgba(0, 113, 133, 0.18);
+}
+
+
+/* Expiry and CVV */
+
+.js-card-payment .card-row {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 15px;
+}
+
+
+/* Remove unnecessary bottom margin
+   from the last two fields */
+
+.js-card-payment .card-row .card-field {
+  margin-bottom: 0;
+}
+
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+  .js-card-payment {
+    padding: 16px;
+  }
+
+  .js-card-payment .card-row {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+.upi-img {
+  width: 220px;
+  height: 300px;
+  object-fit: contain;
+  display: block;
+  margin: 20px auto;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ========================================
+   ORDER SUMMARY
+======================================== */
+
+.order-summary {
+  background-color: white;
+
+  border: 1px solid #ddd;
+
+  border-radius: 5px;
+
+  padding: 22px;
+
+  position: sticky;
+
+  top: 20px;
+}
+
+
+.summary-title {
+  margin: 0 0 20px;
+
+  font-size: 21px;
+
+  font-weight: 600;
+}
+
+
+.summary-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 14px;
+
+  font-size: 15px;
+}
+
+
+.subtotal {
+  border-top: 1px solid #ddd;
+
+  padding-top: 15px;
+
+  margin-top: 5px;
+}
+
+
+.total {
+  border-top: 1px solid #ddd;
+
+  padding-top: 15px;
+
+  margin-top: 10px;
+
+  color: #b12704;
+
+  font-size: 20px;
+
+  font-weight: bold;
+}
+
+
+/* ========================================
+   PLACE ORDER
+======================================== */
+
+.place-order-button {
+  width: 100%;
+
+  margin-top: 20px;
+
+  padding: 13px;
+
+  border: none;
+
+  border-radius: 22px;
+
+  background-color: #ffd814;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+
+.place-order-button:hover {
+  background-color: #f7ca00;
+}
+
+
+.secure-message {
+  text-align: center;
+
+  color: #666;
+
+  font-size: 12px;
+
+  margin-top: 15px;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+
+  .order-summary {
+    position: static;
+
+    order: -1;
+  }
+
+
+  .checkout-header-content {
+    grid-template-columns: 1fr 1fr;
+  }
+
+
+  .secure-checkout {
+    display: none;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .checkout-header-content {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 12px 15px;
+  }
+
+
+  .checkout-title {
+    font-size: 17px;
+  }
+
+
+  .checkout-logo a {
+    font-size: 21px;
+  }
+
+
+  .checkout-main {
+    padding: 20px 10px 40px;
+  }
+
+
+  .page-title {
+    font-size: 23px;
+
+    margin-bottom: 18px;
+  }
+
+
+  .checkout-layout {
+    gap: 15px;
+  }
+
+
+  .section-title {
+    padding: 15px;
+
+    font-size: 18px;
+  }
+
+
+  .order-item {
+    padding: 15px;
+
+    gap: 12px;
+
+    flex-direction: column;
+  }
+
+
+  .item-image-container {
+    width: 100%;
+
+    height: 180px;
+  }
+
+
+  .item-name {
+    font-size: 17px;
+  }
+
+
+  .item-price {
+    font-size: 18px;
+  }
+
+
+  .item-actions {
+    flex-wrap: wrap;
+  }
+
+
+  .order-summary {
+    padding: 18px;
+  }
+
+}

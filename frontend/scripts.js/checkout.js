@@ -17,12 +17,12 @@ import {
 import {
   getTotalCartQuantity
 } from "./orderSummary/order-calculations.js";
-/*
-  Address and payment functionality
-  does not depend on food data.
 
-  So we connect it immediately.
-*/
+
+
+
+
+
 displayDeliveryInfo();
 
 

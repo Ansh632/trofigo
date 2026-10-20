@@ -21,13 +21,13 @@ export function displayDeliveryInfo() {
     const city = formData.get('city')?.trim() || '';
     const pincode = formData.get('pincode')?.trim() || '';
 
-    // Check empty fields
+    
     if (!name || !mobileNo || !address || !city || !pincode) {
       alert('Please fill in all delivery details.');
       return;
     }
 
-    // Validate mobile number
+    
     const mobilePattern = /^[6-9][0-9]{9}$/;
 
     if (!mobilePattern.test(mobileNo)) {
@@ -35,13 +35,13 @@ export function displayDeliveryInfo() {
       return;
     }
 
-    // Validate address
+    
     if (address.length < 5) {
       alert('Please enter a complete delivery address.');
       return;
     }
 
-    // Validate pincode
+    
     const pincodePattern = /^[0-9]{6}$/;
 
     if (!pincodePattern.test(pincode)) {
@@ -49,7 +49,7 @@ export function displayDeliveryInfo() {
       return;
     }
 
-    // Save user details
+    
     userDetails = {
       name,
       mobileNo,
@@ -58,7 +58,7 @@ export function displayDeliveryInfo() {
       pincode
     };
 
-    // Display saved address
+    
     const addressHtml = `
       <div class="address-name">
         ${userDetails.name}
@@ -83,9 +83,9 @@ export function displayDeliveryInfo() {
     addressForm.style.display = 'none';
   });
 
-  /*
-    PAYMENT
-  */
+  
+
+
 
   const paymentInputs = document.querySelectorAll('input[name="payment"]');
   const paymentDetails = document.querySelectorAll('.payment-details');
@@ -95,19 +95,19 @@ export function displayDeliveryInfo() {
   const cashPayment = document.querySelector('.js-cash-payment');
 
   function displayRadioChoice() {
-    // Hide all payment detail sections first
+    
     paymentDetails.forEach((payment) => {
       payment.classList.add('hidden');
     });
 
-    // Find selected payment option
+    
     paymentInputs.forEach((input) => {
       if (input.checked) {
         paymentMethod = input.value;
       }
     });
 
-    // Show selected payment section
+    
     if (paymentMethod === 'upi') {
       upiPayment.classList.remove('hidden');
     } else if (paymentMethod === 'card') {
@@ -123,7 +123,7 @@ export function displayDeliveryInfo() {
     });
   });
 
-  // Cash is already checked in HTML,
-  // so show its section when checkout loads
+  
+  
   displayRadioChoice();
 }

@@ -33,10 +33,10 @@ export function placeOrder(foodItems) {
       paymentMethod: paymentMethod
     };
 
-   // localStorage.setItem('order', JSON.stringify(order));
+   
 
-   // window.location.href = "order-confirmation.html";
-     //sendOrderData(orderData);
+   
+     
 
      sendOrderData(orderData).then((order) => {
 

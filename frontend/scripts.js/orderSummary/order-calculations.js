@@ -50,7 +50,7 @@ export function getDeliveryFee(
   subtotal
 ) {
 
-  // Empty cart = no delivery fee
+  
 
   if (subtotal === 0) {
 
@@ -82,7 +82,7 @@ export function getPackagingFee(
   subtotal
 ) {
 
-  // Empty cart = no packaging fee
+  
 
   if (subtotal === 0) {
 

@@ -34,12 +34,12 @@ export function addToCart(
   restaurantId
 ) {
 
-  /*
-    Checkout currently loads food data
-    using one restaurantId.
+  
 
-    So one cart belongs to one restaurant.
-  */
+
+
+
+
   if (
     cart.length > 0 &&
     cart[0].restaurantId !== restaurantId
@@ -61,12 +61,12 @@ export function addToCart(
 
   if (matchingItem) {
 
-    // Already in cart → increase quantity
+    
     matchingItem.quantity += quantity;
 
   } else {
 
-    // Not in cart → add it
+    
     cart.push({
 
       foodId: foodId,
