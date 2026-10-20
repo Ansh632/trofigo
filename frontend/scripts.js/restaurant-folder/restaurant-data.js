@@ -1,7 +1,7 @@
 let restaurants = [];
 
 export function fetchRestaurantData() {
-  const promise = fetch('http://localhost:3000/api/restaurants')
+  const promise = fetch('https://trofigo.onrender.com/api/restaurants')
     .then((response) => {
 
       if (!response.ok) {
@@ -21,7 +21,7 @@ export function fetchRestaurantData() {
 
 export function fetchRestaurantById(restaurantId) {
   const promise = fetch(
-    `http://localhost:3000/api/restaurants/${restaurantId}`
+    `https://trofigo.onrender.com/api/restaurants/${restaurantId}`
   )
     .then((response) => {
 
@@ -43,7 +43,7 @@ let foodItems = [];
 
 export function fetchFoodData(restaurantId) {
   const promise = fetch(
-    `http://localhost:3000/api/foods?restaurantId=${restaurantId}`
+    `https://trofigo.onrender.com/api/foods?restaurantId=${restaurantId}`
   )
     .then((response) => {
 
@@ -63,7 +63,7 @@ export function fetchFoodData(restaurantId) {
 
 
 export function sendOrderData(orderData) {
-  const promise = fetch('http://localhost:3000/api/orders', {
+  const promise = fetch('https://trofigo.onrender.com/api/orders', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
