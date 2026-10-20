@@ -1,17 +1,9 @@
-import {
-  formatCurrency
-} from "./utils/money.js";
+import { formatCurrency } from "./utils/money.js";
 
 function renderOrderConfirmation() {
-
   const order = JSON.parse(sessionStorage.getItem('order'));
-
-
   if (!order) {
-
-    document.querySelector(
-      '.js-order-receipt'
-    ).innerHTML = `
+    document.querySelector('.js-order-receipt').innerHTML = `
 
       <section class="receipt-section">
 
@@ -25,43 +17,16 @@ function renderOrderConfirmation() {
 
       </section>
     `;
-
-
     return;
   }
-
-
-
-  document.querySelector(
-    '.js-order-id'
-  ).textContent =
-    order.id;
-
-
-
-  const customerName =
-    document.querySelector(
-      '.js-customer-name'
-    );
-
-
+  document.querySelector('.js-order-id').textContent = order.id;
+  const customerName = document.querySelector('.js-customer-name');
   if (customerName) {
-
-    customerName.textContent =
-      order.deliveryAddress.name;
-
+    customerName.textContent = order.deliveryAddress.name;
   }
-
-
-
   let foodItemsHtml = '';
-
-
-
   order.items.forEach(
     (item) => {
-
-
       foodItemsHtml += `
         <div class="food-item">
 
@@ -93,12 +58,8 @@ function renderOrderConfirmation() {
 
         </div>
       `;
-
     }
   );
-
-
-
   const orderHtml = `
     <section class="receipt-section">
 
@@ -308,15 +269,7 @@ function renderOrderConfirmation() {
 
     </section>
   `;
-
-
-
-  document.querySelector(
-    '.js-order-receipt'
-  ).innerHTML =
-    orderHtml;
+  document.querySelector('.js-order-receipt').innerHTML = orderHtml;
 }
-
-
 
 renderOrderConfirmation();

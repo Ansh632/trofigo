@@ -1,3 +1,3 @@
 export function formatCurrency(pricePaise) {
-     return Math.round(pricePaise / 100);
+  return Math.round(pricePaise / 100);
 }

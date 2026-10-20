@@ -1,23 +1,34 @@
- let restaurants = [];
+let restaurants = [];
 
 export function fetchRestaurantData() {
   const promise = fetch('http://localhost:3000/api/restaurants')
-  
-  .then((response) => {
+    .then((response) => {
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch restaurants: HTTP ${response.status}`);
+      }
+
       return response.json();
     })
     .then((data) => {
       restaurants = data;
       return restaurants;
     });
-      return promise
+
+  return promise;
 }
+
 
 export function fetchRestaurantById(restaurantId) {
   const promise = fetch(
     `http://localhost:3000/api/restaurants/${restaurantId}`
   )
     .then((response) => {
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch restaurant: HTTP ${response.status}`);
+      }
+
       return response.json();
     })
     .then((data) => {
@@ -31,34 +42,40 @@ export function fetchRestaurantById(restaurantId) {
 let foodItems = [];
 
 export function fetchFoodData(restaurantId) {
-
   const promise = fetch(
     `http://localhost:3000/api/foods?restaurantId=${restaurantId}`
   )
     .then((response) => {
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch food items: HTTP ${response.status}`);
+      }
+
       return response.json();
     })
     .then((data) => {
       foodItems = data;
-
       return foodItems;
     });
 
   return promise;
 }
 
+
 export function sendOrderData(orderData) {
-  
-  const promise = fetch('http://localhost:3000/api/orders',{
+  const promise = fetch('http://localhost:3000/api/orders', {
     method: 'POST',
     headers: {
-      'Content-Type':'application/json'
-
+      'Content-Type': 'application/json'
     },
+    body: JSON.stringify(orderData)
+  })
+    .then((response) => {
 
-     body: JSON.stringify(orderData)
-  
-  }).then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to place order: HTTP ${response.status}`);
+      }
+
       return response.json();
     })
     .then((data) => {
@@ -66,5 +83,4 @@ export function sendOrderData(orderData) {
     });
 
   return promise;
-  
 }

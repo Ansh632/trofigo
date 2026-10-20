@@ -1,99 +1,50 @@
-import {
-  fetchRestaurantData
-} from "./restaurant-folder/restaurant-data.js";
+import { fetchRestaurantData } from "./restaurant-folder/restaurant-data.js";
 
-import {
-  updateCartCount
-} from "./cart.js";
-
+import { updateCartCount } from "./cart.js";
 
 fetchRestaurantData().then((restaurants) => {
   renderRestaurants(restaurants)
   handleRestaurantSearch(restaurants);
 })
 
-
-
-
-
 updateCartCount();
 
-
-
 function handleRestaurantSearch(restaurants) {
-
-  const searchBar =
-    document.querySelector('.js-restaurant-search');
-
-
+  const searchBar = document.querySelector('.js-restaurant-search');
   searchBar.addEventListener('keydown', (event) => {
-
     if (event.key === 'Enter') {
-
-      const searchItem =
-        searchBar.value.trim().toLowerCase();
-
-
+      const searchItem = searchBar.value.trim().toLowerCase();
       if (searchItem === '') {
-
         renderRestaurants(restaurants);
-
         return;
       }
-
-
-      const filteredRestaurants =
-        restaurants.filter((restaurant) => {
-
-
-          const matchingCuisine =
-            restaurant.cuisines.find((cuisine) => {
-
+      const filteredRestaurants = restaurants.filter((restaurant) => {
+          const matchingCuisine = restaurant.cuisines.find((cuisine) => {
               return cuisine
                 .toLowerCase() === searchItem;
-
             });
-
-
           return (
             restaurant.name.toLowerCase() === searchItem ||
             matchingCuisine
           );
-
         });
-
-
       renderRestaurants(filteredRestaurants);
-
     }
-
   });
 
 }
 
-
-
 function renderRestaurants(restaurantList) {
-
   let restaurantHtml = "";
-
-
   restaurantList.forEach((restaurant) => {
-
     let cuisineHtml = "";
-
-
     restaurant.cuisines.forEach((cuisine) => {
-
       cuisineHtml += `
         <span class="cuisine-tag">
           ${cuisine}
         </span>
       `;
-
     });
-
-
     restaurantHtml += `
       <a
         href="restaurant.html?id=${restaurant.id}"
@@ -206,13 +157,7 @@ function renderRestaurants(restaurantList) {
 
       </a>
     `;
-
   });
-
-
-  document.querySelector(
-    ".js-restaurant-grid"
-  ).innerHTML =
-    restaurantHtml;
+  document.querySelector(".js-restaurant-grid").innerHTML = restaurantHtml;
 
 }

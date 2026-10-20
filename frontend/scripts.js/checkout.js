@@ -1,44 +1,21 @@
-import {
-  fetchFoodData
-} from "./restaurant-folder/restaurant-data.js";
+import { fetchFoodData } from "./restaurant-folder/restaurant-data.js";
 
-import {
-  cart
-} from "./cart.js";
+import { cart } from "./cart.js";
 
-import {
-  renderOrderSummary
-} from "./orderSummary/orderSummary.js";
+import { renderOrderSummary } from "./orderSummary/orderSummary.js";
 
-import {
-  displayDeliveryInfo
-} from "./orderSummary/delivery-info.js";
+import { displayDeliveryInfo } from "./orderSummary/delivery-info.js";
 
-import {
-  getTotalCartQuantity
-} from "./orderSummary/order-calculations.js";
-
-
-
-
-
+import { getTotalCartQuantity } from "./orderSummary/order-calculations.js";
 
 displayDeliveryInfo();
 
-
-
 function renderedCart(foodItems) {
-
   let foodItemCartHtml = '';
-
-
   cart.forEach((cartItem) => {
-
     const matchingFoodItem = foodItems.find(
       foodItem => foodItem.id === cartItem.foodId
     );
-
-
     foodItemCartHtml += `
       <div class="order-item">
 
@@ -90,98 +67,41 @@ function renderedCart(foodItems) {
 
       </div>
     `;
-
   });
-
-
-  document.querySelector(
-    '.js-order-items'
-  ).innerHTML = foodItemCartHtml;
-
-
-  const totalCartQuantity =
-    getTotalCartQuantity(cart);
-
-
-  document.querySelector(
-    '.js-back-to-cart'
-  ).innerHTML =
+  document.querySelector('.js-order-items').innerHTML = foodItemCartHtml;
+  const totalCartQuantity = getTotalCartQuantity(cart);
+  document.querySelector('.js-back-to-cart').innerHTML =
     `${totalCartQuantity} items`;
 
 }
 
-
-
 function removeCartItems(foodItems) {
-
-  document.querySelector(
-    '.js-order-items'
-  ).addEventListener('click', (event) => {
-
-    const foodId =
-      event.target.dataset.id;
-
-
-    const index =
-      cart.findIndex(
+  document.querySelector('.js-order-items').addEventListener('click', (event) => {
+    const foodId = event.target.dataset.id;
+    const index = cart.findIndex(
         cartItem =>
           cartItem.foodId === foodId
       );
-
-
     if (index !== -1) {
-
       cart.splice(index, 1);
-
-
       localStorage.setItem(
         'cart',
         JSON.stringify(cart)
       );
-
-
-      renderedCart(
-        foodItems
-      );
-
-
-      renderOrderSummary(
-        foodItems
-      );
-
+      renderedCart(foodItems);
+      renderOrderSummary(foodItems);
     }
-
   });
 
 }
 
-
-
-const restaurantId =
-  cart[0]?.restaurantId;
-
-
+const restaurantId = cart[0]?.restaurantId;
 
 if (restaurantId) {
-
-  fetchFoodData(
-    restaurantId
-  ).then((foodItems) => {
-
-    renderedCart(
-      foodItems
-    );
-
-
-    removeCartItems(
-      foodItems
-    );
-
-
-    renderOrderSummary(
-      foodItems
-    );
-
+  fetchFoodData(restaurantId).then((foodItems) => {
+    renderedCart(foodItems);
+    removeCartItems(foodItems);
+    renderOrderSummary(foodItems);
   });
 
 }

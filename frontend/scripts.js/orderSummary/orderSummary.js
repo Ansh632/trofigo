@@ -1,50 +1,21 @@
-import {
-  cart
-} from "../cart.js";
+import { cart } from "../cart.js";
 
-import {
-  formatCurrency
-} from "../utils/money.js";
+import { formatCurrency } from "../utils/money.js";
 
-import {
-  getTotalCartQuantity,
-  getOrderTotal
-} from "./order-calculations.js";
+import { getTotalCartQuantity, getOrderTotal } from "./order-calculations.js";
 
-import {
-  placeOrder
-} from "./placeOrder.js";
+import { placeOrder } from "./placeOrder.js";
 
-export function renderOrderSummary(
-  foodItems
-) {
-
-  const totalCartQuantity =
-    getTotalCartQuantity(
-      cart
-    );
-
-
+export function renderOrderSummary(foodItems) {
+  const totalCartQuantity = getTotalCartQuantity(cart);
   const {
-
     subtotal,
-
     deliveryFee,
-
     packagingFee,
-
     totalBeforeTax,
-
     estimatedTax,
-
     orderTotal
-
-  } = getOrderTotal(
-    cart,
-    foodItems
-  );
-
-
+  } = getOrderTotal(cart, foodItems);
   const orderSummaryHtml = `
     <aside class="order-summary">
 
@@ -144,15 +115,6 @@ export function renderOrderSummary(
 
     </aside>
   `;
-
-
-  document.querySelector(
-    ".js-order-summary"
-  ).innerHTML =
-    orderSummaryHtml;
-
-
-  placeOrder(
-    foodItems
-  );
+  document.querySelector(".js-order-summary").innerHTML = orderSummaryHtml;
+  placeOrder(foodItems);
 }

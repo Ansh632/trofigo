@@ -1,189 +1,58 @@
-import {
-  fetchRestaurantById,
-  fetchFoodData
-} from "./restaurant-data.js";
+import { fetchRestaurantById, fetchFoodData } from "./restaurant-data.js";
 
-import {
-  handleAddTocart,
-  updateCartCount
-} from "../cart.js";
-
+import { handleAddTocart, updateCartCount } from "../cart.js";
 
 const url = new URL(window.location.href);
 
 const restaurantId = url.searchParams.get("id");
 
-
-
-
-
-
-
-
-
-
-
-
-
 fetchRestaurantById(restaurantId).then((matchingRestaurant) => {
-
   renderRestaurantHero(matchingRestaurant);
 
 });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 fetchFoodData(restaurantId).then((foodItems) => {
-
   console.log(foodItems);
-
   renderCategories(foodItems);
-
   renderMenu(foodItems);
-
   handleMenuSearch(foodItems);
 
 });
 
-
-
-
-
-
 updateCartCount();
-
-
-
-
-
-
-
-
-
-
 
 document.querySelector('.js-menu-grid')
   .addEventListener('click', (event) => {
-
-    handleAddTocart(
-      event,
-      restaurantId
-    );
-
+    handleAddTocart(event, restaurantId);
   });
 
-
-
 function handleMenuSearch(restaurantFoodItems) {
-
-  const searchBar =
-    document.querySelector('.js-menu-search');
-
-
+  const searchBar = document.querySelector('.js-menu-search');
   searchBar.addEventListener('keydown', (event) => {
-
     if (event.key === 'Enter') {
-
-      const searchItem =
-        searchBar.value.trim().toLowerCase();
-
-
+      const searchItem = searchBar.value.trim().toLowerCase();
       if (searchItem === '') {
-
         renderMenu(restaurantFoodItems);
-
         return;
       }
-
-
-      const filteredFoodItems =
-        restaurantFoodItems.filter((foodItem) => {
-
+      const filteredFoodItems = restaurantFoodItems.filter((foodItem) => {
           return foodItem.name
             .toLowerCase()
             .includes(searchItem);
-
-          
-
-
-
-
         });
-
-
-      
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       renderMenu(filteredFoodItems);
-
     }
-
   });
 
 }
 
-
-
 function renderRestaurantHero(matchingRestaurant) {
-
   let cuisineHtml = "";
-
-
   matchingRestaurant.cuisines.forEach((cuisine) => {
-
     cuisineHtml += `
       <span>${cuisine}</span>
     `;
-
   });
-
-
   const restaurantHeroHtml = `
     <div class="hero-content">
 
@@ -254,32 +123,17 @@ function renderRestaurantHero(matchingRestaurant) {
 
     </div>
   `;
-
-
-  document.querySelector(".js-restaurant-hero").innerHTML =
-    restaurantHeroHtml;
+  document.querySelector(".js-restaurant-hero").innerHTML = restaurantHeroHtml;
 
 }
 
-
-
-
 function renderCategories(restaurantFoodItems) {
-
   const categories = [];
-
-
   restaurantFoodItems.forEach((foodItem) => {
-
     if (!categories.includes(foodItem.category)) {
-
       categories.push(foodItem.category);
-
     }
-
   });
-
-
   let categoriesHtml = `
     <button
       class="category-button js-category-button"
@@ -287,10 +141,7 @@ function renderCategories(restaurantFoodItems) {
       All
     </button>
   `;
-
-
   categories.forEach((category) => {
-
     categoriesHtml += `
       <button
         class="category-button js-category-button"
@@ -298,73 +149,34 @@ function renderCategories(restaurantFoodItems) {
         ${category}
       </button>
     `;
-
   });
-
-
-  document.querySelector(".js-category-container").innerHTML =
-    categoriesHtml;
-
-
+  document.querySelector(".js-category-container").innerHTML = categoriesHtml;
   document.querySelectorAll('.js-category-button')
     .forEach((button) => {
-
       button.addEventListener('click', () => {
-
-        const category =
-          button.dataset.category;
-
-
-        renderedCategoryItems(
-          category,
-          restaurantFoodItems
-        );
-
+        const category = button.dataset.category;
+        renderedCategoryItems(category, restaurantFoodItems);
       });
-
     });
 
 }
 
-
-
-function renderedCategoryItems(
-  category,
-  restaurantFoodItems
-) {
-
-
+function renderedCategoryItems(category, restaurantFoodItems) {
   if (category === "All") {
-
     renderMenu(restaurantFoodItems);
-
     return;
-
   }
-
-
-  const categoryFoodItems =
-    restaurantFoodItems.filter(
-
+  const categoryFoodItems = restaurantFoodItems.filter(
       foodItem =>
         foodItem.category === category
-
     );
-
-
   renderMenu(categoryFoodItems);
 
 }
 
-
-
 function renderMenu(restaurantFoodItems) {
-
   let menuItemsHtml = "";
-
-
   restaurantFoodItems.forEach((foodItem) => {
-
     menuItemsHtml += `
       <article
         class="menu-item js-menu-item"
@@ -375,9 +187,10 @@ function renderMenu(restaurantFoodItems) {
         <div class="menu-item-content">
 
 
-          <div class="food-type">
-            ${foodItem.isVeg ? "VEG" : "NON-VEG"}
-          </div>
+         <div
+            class="food-type ${foodItem.isVeg ? "" : "nonveg"}"
+            title="${foodItem.isVeg ? "Vegetarian" : "Non-Vegetarian"}"
+          ></div>
 
 
           <h3 class="menu-item-name">
@@ -426,11 +239,7 @@ function renderMenu(restaurantFoodItems) {
 
       </article>
     `;
-
   });
-
-
-  document.querySelector(".js-menu-grid").innerHTML =
-    menuItemsHtml;
+  document.querySelector(".js-menu-grid").innerHTML = menuItemsHtml;
 
 }
