@@ -1,0 +1,11 @@
+• Polishing the Project: Spend just 3–4 days cleaning up your Swiggy clone. Add a basic JWT authentication (login/signup) or a payment gateway integration (like Razorpay in test mode). Having a working payment checkout on a fresher portfolio makes you stand out immediately.
+
+here i can write pointers to add more stuff to our existing shite 
+
+
+Strong knowledge of MongoDB, including sharding, clustering, replication, and security.
+Understanding of relational, document, key-value, and graph databases.
+Hands-on experience with at least one major MLE process, such as data preparation, model serving, or compute optimization.
+Knowledge of TCP/IP and network programming.
+Experience designing or developing large-scale software systems.
+Open-source contributions.
