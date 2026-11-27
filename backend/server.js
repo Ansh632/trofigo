@@ -502,9 +502,84 @@ if (req.method === 'OPTIONS') {
     });
 
     return;
-  }
+  } 
+  else if (
+    req.method === 'POST' &&
+    myUrl.pathname === '/api/auth/register'
+) {
 
+    // 1. Collect incoming request body
+    let body = '';
 
+    req.on('data', (chunk) => {
+        body += chunk;
+    });
+
+    req.on('end', () => {
+
+        // 2. Check Content-Type
+        if (
+            !req.headers['content-type']?.includes('application/json')
+        ) {
+            sendJson(res, 415, {
+                message: 'Content-Type must be application/json.'
+            });
+
+            return;
+        }
+
+     // 1. Parse JSON safely
+        let userData;
+
+        try {
+            userData = JSON.parse(body);
+        } catch (error) {
+            sendJson(res, 400, {
+                message: 'Invalid JSON format.'
+            });
+
+            return;
+        }
+
+        // 2. Ensure the parsed data is a JSON object
+        if (
+            typeof userData !== 'object' ||
+            userData === null ||
+            Array.isArray(userData)
+        ) {
+            sendJson(res, 400, {
+                message: 'Request body must be a JSON object.'
+            });
+
+            return;
+        }
+
+        // 3. Extract values
+        const { name, email, password } = userData;
+
+        // 4. Your existing field validation
+        if (
+            !isFilledText(name) ||
+            !isFilledText(email) ||
+            !isFilledText(password)
+        ) {
+            sendJson(res, 400, {
+                message: 'Name, email and password are required.'
+            });
+
+            return;
+        }
+
+        // 5. Clean values
+        const cleanName = name.trim();
+        const cleanEmail = email.trim();
+
+        // Preserve password exactly as entered.
+        const cleanPassword = password;
+
+    });
+
+}
   /*
     UNKNOWN ROUTE
   */
