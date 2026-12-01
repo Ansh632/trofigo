@@ -1,8 +1,10 @@
 const http = require('http');
 const url = require('url');
 const crypto = require('crypto');
-const PORT = process.env.PORT || 3000;
+const bcrypt = require('bcrypt');
+const pool = require('./db');
 
+const PORT = process.env.PORT || 3000;
 const restaurants = require('./data/restaurant.js');
 const foodItems = require('./data/food-items.js');
 
@@ -515,7 +517,7 @@ if (req.method === 'OPTIONS') {
         body += chunk;
     });
 
-    req.on('end', () => {
+    req.on('end', async () => {
 
         // 2. Check Content-Type
         if (
@@ -574,10 +576,50 @@ if (req.method === 'OPTIONS') {
         const cleanName = name.trim();
         const cleanEmail = email.trim();
 
-        // Preserve password exactly as entered.
-        const cleanPassword = password;
+      try {
+        // 1. Hash password
+        const passwordHash = await bcrypt.hash(cleanPassword, 12);
 
-    });
+        // 2. Prepare SQL query
+        const sql = `
+            INSERT INTO users (
+                name,
+                email,
+                password_hash
+            )
+            VALUES ($1, $2, $3)
+            RETURNING id, name, email, created_at
+        `;
+
+        // 3. Prepare values
+        const values = [
+            cleanName,
+            cleanEmail,
+            passwordHash
+        ];
+
+        // 4. Execute query
+        const result = await pool.query(sql, values);
+
+        // 5. Get newly created user
+        const newUser = result.rows[0];
+
+        // 6. Send response
+        sendJson(res, 201, {
+            message: 'Registration successful.',
+            user: newUser
+        });
+
+    } catch (error) {
+        console.error('Registration error:', error);
+
+        sendJson(res, 500, {
+            message: 'Something went wrong during registration.'
+        });
+
+        return;
+    }
+        });
 
 }
   /*
