@@ -1,5 +1,5 @@
-
-const registerForm = document.querySelector('.js-register-form');
+function initializeRegisterForm() {
+  const registerForm = document.querySelector('.js-register-form');
 
 registerForm.addEventListener('submit', (event) => {
 
@@ -18,6 +18,8 @@ registerForm.addEventListener('submit', (event) => {
     return;
   }
 
-  console.log('Frontend validation successful!');
+  
 
 });
+
+}
