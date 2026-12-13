@@ -578,7 +578,7 @@ if (req.method === 'OPTIONS') {
 
       try {
         // 1. Hash password
-        const passwordHash = await bcrypt.hash(cleanPassword, 12);
+        const passwordHash = await bcrypt.hash(password, 12);
 
         // 2. Prepare SQL query
         const sql = `
