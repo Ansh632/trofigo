@@ -18,11 +18,10 @@ const FRONTEND_ORIGINS = [
   process.env.FRONTEND_ORIGIN
 ].filter(Boolean);
 
-// Maximum accepted order request: 64 KB
+
 const MAX_BODY_BYTES = 64 * 1024;
 
 
-// Send consistent JSON responses
 function sendJson(res, statusCode, data) {
   res.statusCode = statusCode;
 
@@ -35,7 +34,7 @@ function sendJson(res, statusCode, data) {
 }
 
 
-// Check that a value is meaningful text
+
 function isFilledText(value) {
   return (
     typeof value === 'string' &&
@@ -46,11 +45,6 @@ function isFilledText(value) {
 
 const server = http.createServer((req, res) => {
 
-  /*
-    CORS
-  */
-
- 
 const requestOrigin = req.headers.origin;
 
 if (
@@ -97,9 +91,7 @@ if (req.method === 'OPTIONS') {
   const myUrl = url.parse(req.url, true);
 
 
-  /*
-    GET ALL RESTAURANTS
-  */
+
 
   if (
     req.method === 'GET' &&
@@ -111,9 +103,7 @@ if (req.method === 'OPTIONS') {
   }
 
 
-  /*
-    GET ONE RESTAURANT
-  */
+
 
   else if (
     req.method === 'GET' &&
@@ -141,10 +131,6 @@ if (req.method === 'OPTIONS') {
   }
 
 
-  /*
-    GET RESTAURANT FOOD ITEMS
-  */
-
   else if (
     req.method === 'GET' &&
     myUrl.pathname === '/api/foods'
@@ -163,16 +149,14 @@ if (req.method === 'OPTIONS') {
   }
 
 
-  /*
-    CREATE ORDER
-  */
+
 
   else if (
     req.method === 'POST' &&
     myUrl.pathname === '/api/orders'
   ) {
 
-    // Accept JSON request bodies
+
     const contentType = (
       req.headers['content-type'] || ''
     ).split(';')[0].trim().toLowerCase();
@@ -220,9 +204,7 @@ if (req.method === 'OPTIONS') {
       }
 
 
-      /*
-        PARSE JSON
-      */
+   
 
       let orderData;
 
@@ -238,13 +220,11 @@ if (req.method === 'OPTIONS') {
       }
 
 
-      /*
-        VALIDATE AND CREATE ORDER
-      */
+ 
 
       try {
 
-        // Validate the overall order object
+   
         if (
           !orderData ||
           typeof orderData !== 'object' ||
@@ -257,8 +237,6 @@ if (req.method === 'OPTIONS') {
           return;
         }
 
-
-        // Validate the items array
         if (
           !Array.isArray(orderData.items) ||
           orderData.items.length === 0 ||
@@ -272,9 +250,6 @@ if (req.method === 'OPTIONS') {
         }
 
 
-        /*
-          VALIDATE FOOD ITEMS
-        */
 
         const orderItems = [];
 
@@ -350,9 +325,6 @@ if (req.method === 'OPTIONS') {
         }
 
 
-        /*
-          VALIDATE DELIVERY ADDRESS
-        */
 
         const deliveryAddress =
           orderData.deliveryAddress;
@@ -419,9 +391,6 @@ if (req.method === 'OPTIONS') {
         }
 
 
-        /*
-          VALIDATE PAYMENT METHOD
-        */
 
         const allowedPayments = [
           'cash',
@@ -441,10 +410,6 @@ if (req.method === 'OPTIONS') {
           return;
         }
 
-
-        /*
-          CREATE TRUSTED ORDER
-        */
 
         const orderTotals =
           getOrderTotal(orderItems);
@@ -510,7 +475,7 @@ if (req.method === 'OPTIONS') {
     myUrl.pathname === '/api/auth/register'
 ) {
 
-    // 1. Collect incoming request body
+
     let body = '';
 
     req.on('data', (chunk) => {
@@ -519,7 +484,7 @@ if (req.method === 'OPTIONS') {
 
     req.on('end', async () => {
 
-        // 2. Check Content-Type
+ 
         if (
             !req.headers['content-type']?.includes('application/json')
         ) {
@@ -530,7 +495,7 @@ if (req.method === 'OPTIONS') {
             return;
         }
 
-     // 1. Parse JSON safely
+   
         let userData;
 
         try {
@@ -543,7 +508,7 @@ if (req.method === 'OPTIONS') {
             return;
         }
 
-        // 2. Ensure the parsed data is a JSON object
+       
         if (
             typeof userData !== 'object' ||
             userData === null ||
@@ -556,10 +521,10 @@ if (req.method === 'OPTIONS') {
             return;
         }
 
-        // 3. Extract values
+    
         const { name, email, password } = userData;
 
-        // 4. Your existing field validation
+        
         if (
             !isFilledText(name) ||
             !isFilledText(email) ||
@@ -572,15 +537,14 @@ if (req.method === 'OPTIONS') {
             return;
         }
 
-        // 5. Clean values
+     
         const cleanName = name.trim();
         const cleanEmail = email.trim();
 
       try {
-        // 1. Hash password
+        
         const passwordHash = await bcrypt.hash(password, 12);
 
-        // 2. Prepare SQL query
         const sql = `
             INSERT INTO users (
                 name,
@@ -591,20 +555,19 @@ if (req.method === 'OPTIONS') {
             RETURNING id, name, email, created_at
         `;
 
-        // 3. Prepare values
+       
         const values = [
             cleanName,
             cleanEmail,
             passwordHash
         ];
 
-        // 4. Execute query
+   
         const result = await pool.query(sql, values);
 
-        // 5. Get newly created user
+   
         const newUser = result.rows[0];
 
-        // 6. Send response
         sendJson(res, 201, {
             message: 'Registration successful.',
             user: newUser
@@ -622,9 +585,7 @@ if (req.method === 'OPTIONS') {
         });
 
 }
-  /*
-    UNKNOWN ROUTE
-  */
+
 
   else {
     sendJson(res, 404, {
