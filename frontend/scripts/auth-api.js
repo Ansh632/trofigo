@@ -1,5 +1,4 @@
-function registerUser(userData) {
-   
+export function registerUser(userData) {
   const promise = fetch('https://trofigo-api.duckdns.org/api/auth/register', {
     method: 'POST',
     headers: {

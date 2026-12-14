@@ -573,6 +573,8 @@ if (req.method === 'OPTIONS') {
             user: newUser
         });
 
+        console.log(newUser);
+
     } catch (error) {
         console.error('Registration error:', error);
 

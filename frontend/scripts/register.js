@@ -1,3 +1,4 @@
+import { registerUser } from "./auth-api.js";
 function initializeRegisterForm() {
   const registerForm = document.querySelector('.js-register-form');
 
@@ -5,13 +6,10 @@ function initializeRegisterForm() {
 
     event.preventDefault();
 
-
     const name = document.querySelector('#name').value;
     const email = document.querySelector('#email').value;
     const password = document.querySelector('#password').value;
     const confirmPassword = document.querySelector('#confirm-password').value;
-
-  
     const errorMessage = document.querySelector('.js-error-message');
 
     errorMessage.textContent = '';
@@ -28,7 +26,7 @@ function initializeRegisterForm() {
       password
     };
 
-
+    registerUser(userData);
   });
 }
 
