@@ -9,7 +9,7 @@ export function registerUser(userData) {
     .then((response) => {
 
       if (!response.ok) {
-        throw new Error(`Failed to place order: HTTP ${response.status}`);
+        throw new Error(`Failed to register user: HTTP ${response.status}`);
       }
 
       return response.json();
